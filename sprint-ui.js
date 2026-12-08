@@ -15,7 +15,7 @@ const sprintOne = {
 };
 
 const sprintOneTaskIds = new Set(sprintOne.packages.flatMap(([, ids]) => ids));
-const workPhaseOptions = [['', 'All tasks'], ['week', 'Prototype week · Sprint 00'], [sprintOne.id, sprintOne.title]];
+const workPhaseOptions = [['', 'All tasks'], ['week', 'Prototype week · Sprint 00'], [sprintOne.id, sprintOne.title], [sprintTwo.id, sprintTwo.title]];
 const prototypeCheckpointLabels = {first: '1 November delivery', second: '5 November delivery'};
 
 function sprintView() {
@@ -272,13 +272,22 @@ function sprintResponsibilityOverview(owner) {
   });
 }
 
-function sprintWorkRoute(owner,role='both') {
-  return '#work/'+[sprintOne.id,owner,owner&&role!=='both'?role:''].filter(Boolean).join('-');
+function sprintWorkRoute(owner,role='both',id=sprintOne.id) {
+  return '#work/'+[id,owner,owner&&role!=='both'?role:''].filter(Boolean).join('-');
+}
+
+const executionSprints = {
+  [sprintOne.id]: { ...sprintOne, label: 'Sprint 01', route: '#sprint', count: sprintOneTaskIds.size, responsibility: sprintResponsibilityOverview },
+  [sprintTwo.id]: { ...sprintTwo, route: '#sprint-02', count: sprintTwoTasks.length, responsibility: sprintTwoResponsibility }
+};
+
+function getWorkSprint(id) {
+  return Object.hasOwn(executionSprints, id) ? executionSprints[id] : undefined;
 }
 
 function parseSprintWorkRoute(sub) {
-  if(sub===sprintOne.id)return {owner:'',role:'both'};
-  if(!sub.startsWith(sprintOne.id+'-'))return null;
-  const [owner, role='both', extra]=sub.slice(sprintOne.id.length+1).split('-');
-  return !extra&&sprintOneProfiles[owner]&&['owned','support','both'].includes(role)?{owner,role}:null;
+  const match = sub.match(/^(sprint-0[12])(?:-(Shams|Amr|Mahrous|Hams|Omar)(?:-(owned|support|both))?)?$/);
+  if (!match) return null;
+  const [, id, owner = '', role = 'both'] = match;
+  return { id, owner, role };
 }

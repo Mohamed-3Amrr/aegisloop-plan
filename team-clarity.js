@@ -80,12 +80,15 @@ const TEAM_CLARITY={
 
 function teamClarityOverview(name,o,rows,scope){
  const p=scope?.profile || TEAM_CLARITY[name];if(!p)throw Error('Missing project role: '+name);
- const taskLink=(id,label)=>`<a href="#work/${id}"${scope?` data-task-section="task-${id}"`:''}>${label}</a>`;
+ const phase=scope?.sprint;
+ const taskLink=(id,label)=>phase?.id===sprintTwo.id&&sprintTwoById[id]
+   ? `<a href="#sprint-02/${id}">${label}</a>`
+   : `<a href="#work/${id}"${scope?` data-task-section="task-${id}"`:''}>${label}</a>`;
  const linked=text=>esc(text).replace(/\b((?:UX|[CDAP])\d{2})\b/g,id=>tasks[id]?taskLink(id,id):id);
- const ownedHref=scope?sprintWorkRoute(name,'owned'):'#work/owned-'+name;
- const supportHref=scope?sprintWorkRoute(name,'support'):'#work/support-'+name;
- return `<section class="responsibility-overview clarity-person" aria-label="${esc(name)} ${scope?'Sprint 01':'full plan'}">
- <span class="kicker">${scope?'SPRINT 01':'FULL PLAN'} · ${esc(name)}</span>
+ const ownedHref=scope?sprintWorkRoute(name,'owned',phase?.id):'#work/owned-'+name;
+ const supportHref=scope?sprintWorkRoute(name,'support',phase?.id):'#work/support-'+name;
+ return `<section class="responsibility-overview clarity-person" aria-label="${esc(name)} ${scope?(phase?.label || 'Sprint 01'):'full plan'}">
+ <span class="kicker">${scope?(phase?.label || 'Sprint 01').toUpperCase():'FULL PLAN'} · ${esc(name)}</span>
  <h3>${esc(p.heading)}</h3><p class="tagline">${esc(scope?.intro || 'Your role across the whole project. Open a task for its delivery, design questions and technical reference.')}</p>
  <p><b>Your role:</b> ${esc(p.role)}</p><p><b>How you work with the team:</b> ${esc(p.team)}</p>
  <p><b>What you hand over:</b> ${esc(p.handoff)}</p>
