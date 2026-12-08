@@ -16,6 +16,7 @@ const sprintTwo = {
   },
   lanes: {
     Mahrous: {
+      demoContribution: 'Own the final C16 walkthrough. Use D12, D13 and D15 to show why a finding is ranked, what changed after the advisory replay, and what evidence supports the result.',
       heading: 'Connect lab evidence to a defensible patch queue.',
       role: 'Own the CET433 evaluation baseline and package graph (D12), the reassessment follow-through (D13), the matching benchmark evidence (D15), and the final Jammy walkthrough (C16).',
       team: 'Review the data and fixed split with Shams, give Omar the ranking contract and use Amr’s vendor evidence for the grouping decisions.',
@@ -25,6 +26,7 @@ const sprintTwo = {
       acceptance: 'Show one affected finding in the ranked and grouped view, one explicit Unknown and one explainable D13 update.'
     },
     Shams: {
+      demoContribution: 'Make the Jammy run reproducible through C24. The same recorded inputs should let another teammate rerun the assessment and trace the results.',
       heading: 'Make the dataset and runtime results reproducible.',
       role: 'Own CET433 data QA, the repeatable assessment runtime and the held-out evaluation and reporting pack.',
       team: 'Use Amr’s frozen source snapshots. Seal the coursework split with Mahrous and evaluate Omar’s model outputs on the same mature holdout.',
@@ -34,6 +36,7 @@ const sprintTwo = {
       acceptance: 'A teammate can repeat the pipeline on the pinned bundle and trace each metric to the split, model and data revision.'
     },
     Omar: {
+      demoContribution: 'P10 is the screen the team will use in the demo. Connect the real Jammy findings, priorities and evidence links, and show the baseline if the model scores are pending.',
       heading: 'Train the rankers and put the results in the product.',
       role: 'Own the CET433 ranking models, the app upload and comparison view, and the agent-versus-script CVE ingestion experiment.',
       team: 'Use the shared feature and output contracts. Ship the platform route against a reference response while the ranking models are running. Own the ingestion study independently from Hams’s assistant workflow.',
@@ -43,6 +46,7 @@ const sprintTwo = {
       acceptance: 'A teammate uploads unseen data and sees comparable rankings, source references and honest fallback states.'
     },
     Hams: {
+      demoContribution: 'Show a cited assistant answer for a finding from the demo, plus one case where the assistant asks for missing evidence. Use A13 to show how you checked the responses.',
       heading: 'Make the evidence assistant work on real findings.',
       role: 'Own local grounded retrieval and evidence requests, plus the independent answer-quality evaluation.',
       team: 'Use fixed advisory excerpts and a versioned findings export so the assistant work can run in parallel with Omar’s platform and CET433 models. Give Omar the accepted response schema and examples for integration.',
@@ -52,6 +56,7 @@ const sprintTwo = {
       acceptance: 'Demonstrate a supported answer with its source and an evidence request when the available evidence is insufficient.'
     },
     Amr: {
+      demoContribution: 'Give the team the versioned source records and the Ubuntu advisory that supports the fix shown in the demo. The finding must link back to the exact evidence.',
       heading: 'Supply real vulnerability data and verified fix evidence.',
       role: 'Own reproducible snapshots of public vulnerability data and the vendor-backed Ubuntu fix evidence used in the demo.',
       team: 'Supply the frozen source bundle to Shams and the release-specific fix records to Mahrous, Hams and Omar.',
@@ -378,7 +383,7 @@ function sprintTwoResponsibility(owner) {
     ownedHref: sprintWorkRoute(owner, 'owned', sprintTwo.id),
     supportHref: sprintWorkRoute(owner, 'support', sprintTwo.id),
     backlogHref: '#work/owned-' + owner
-  });
+  }) + `<aside class="note sprint-demo-contribution"><b>Your contribution to the Saturday demo</b><p>${esc(sprintTwo.lanes[owner].demoContribution)}</p></aside>`;
 }
 
 function sprintTwoTaskCard(task, open = false) {
