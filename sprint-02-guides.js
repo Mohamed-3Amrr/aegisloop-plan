@@ -2,13 +2,13 @@
 
 const sprintTwoGuides = {
   D12: {
-    problem: 'An analyst needs to know which fix to review first and why several findings can share it. The queue must preserve the source and verdict for each finding.',
-    example: 'Inspect an approved Jammy finding pair with a common fix. A candidate with missing version evidence should remain in review.',
-    enough: 'P10 loads and displays the deterministic queue and grouped actions. One real action opens all member findings and their sources.',
-    start: 'Run D12 on the saved Jammy assessment and inspect one grouped action with Amr.',
-    decision: 'Use release, source package and verified fix as the grouping keys. Use stable ties and keep the course comparison compatible with the baseline.',
+    problem: 'A ranked recommendation needs a reviewable plan before it can be applied. Its target, source and versions must stay tied to the approval.',
+    example: 'Take the supported Jammy finding and open its package plan, then change the observed version and check that the old approval is invalidated.',
+    enough: 'ERA has one ranked action with a reviewable version-bound plan. Unknown and incompatible cases remain visible without an eligible plan.',
+    start: 'Reuse the real D12 queue and reviewed D14 fix record.',
+    decision: 'Freeze the plan with the target, inventory and advisory revisions. Recheck these at execution.',
     improvement: ['Compare frozen scores before and after asset-criticality weighting.', 'A business-critical device may need a different review order.', 'Show rank movement for the same rows, explain each change and check that applicability decisions still match the original findings.'],
-    artifacts: ['D12 response fixture', 'grouped-actions.json', 'ranking smoke-check results']
+    artifacts: ['Ranked grouped action output', 'Version-bound Patch Plan payload']
   },
   D13: {
     problem: 'A revised advisory can make a current finding or explanation stale. The analyst needs to see what changed and which evidence caused it.',
@@ -29,13 +29,13 @@ const sprintTwoGuides = {
     artifacts: ['reviewed smoke inputs', 'applicability-check results']
   },
   C16: {
-    problem: 'A teammate needs a working app, compatible input and a repeatable way to inspect the same chain of evidence.',
-    example: 'Launch the app in a fresh browser session, import the approved Jammy evidence, open a ranked action, inspect the rsync replay and use both AI features.',
-    enough: 'A second teammate uses the provided URL and drives the walkthrough after restart. Record each step that works and any integration still pending.',
-    start: 'Pin the application build and test the URL with the demo host, database and local AI service.',
-    decision: 'Use approved captured inventory if a fresh VM run is unavailable and report the original capture date.',
+    problem: 'The prototype has to tie discovery, inventory and a real remedial result to the same asset through a repeatable browser flow.',
+    example: 'Run one complete approved Jammy case. Verify that the app shows separate before and after inventory and health evidence.',
+    enough: 'A teammate can repeat the walkthrough on reset Lab state or inspect the retained evidence, and can show which steps actually ran.',
+    start: 'Pin the integration revision and confirm scope, access, recovery and health checks before the pilot.',
+    decision: 'Mark any blocked prerequisite at its stage. Verify a fix from independently collected evidence and reassessment.',
     improvement: ['Run the walkthrough with a second teammate as operator.', 'A rehearsal tests whether the evidence and steps are understandable outside the owner’s setup.', 'Compare completion time and record the first step where a replay or evidence pointer was ambiguous.'],
-    artifacts: ['Pinned build revision', 'tested browser URL and startup command', 'Jammy input and pass or pending results']
+    artifacts: ['Tested browser URL and build', 'Linked before and after evidence', 'Per-step acceptance result']
   },
   D03: {
     problem: 'Inventory matching and the findings UI need actual normalized advisory records and stable evidence references they can join.',
@@ -56,13 +56,13 @@ const sprintTwoGuides = {
     artifacts: ['D11 signal export', 'source manifest revision']
   },
   D14: {
-    problem: 'A package action is credible when its eligible release and fixed version resolve to the exact source used in the assessment.',
-    example: 'Use one compatible Jammy fix and one candidate withheld due to an unresolved release or version.',
-    enough: 'D12 loads the fix records. A reviewer can open their exact vendor evidence from the P10 finding, and A09 uses the reviewed excerpt.',
-    start: 'Select a small reviewed subset from the same Jammy assessment as C24.',
-    decision: 'Include release, source package, fixed version and evidence revision. Preserve the reason when a fix is withheld.',
+    problem: 'A credible patch requires the vendor-fixed version for the correct Ubuntu release and an actual outcome from the approved Lab VM.',
+    example: 'Use the same Jammy asset and fix shown in the finding. Confirm source version, execute one approved package plan and hand the result to verification.',
+    enough: 'The approved lab runner emits a result bound to the plan. A withheld fix and a blocked preflight remain distinguishable from a completed install.',
+    start: 'Start with one reviewed Ubuntu advisory, the lab snapshot and the versioned D12 plan.',
+    decision: 'Use the approved package source and keep independent verification in C24.',
     improvement: ['Add a documented cross-release comparison.', 'It exposes false merges based on similar package names.', 'Compare the selected fixes for both releases and check the grouping key preserves both records.'],
-    artifacts: ['Normalized Jammy fix records', 'vendor links and excerpts']
+    artifacts: ['Vendor fix record and reviewed excerpt', 'Approved pilot outcome and plan ID']
   },
   D19: {
     problem: 'Fields revised after publication or knowledge of eventual exploitation can leak the outcome. A high score under leakage is a poor estimate of deployment value.',
@@ -92,13 +92,13 @@ const sprintTwoGuides = {
     artifacts: ['budget-comparison.csv', 'budget-impact-chart.png']
   },
   C24: {
-    problem: 'The UI needs actual findings and run status on every assessment, including what happened when an input fails.',
-    example: 'Run the approved inventory and submit one invalid input. Observe both outcomes in P10.',
-    enough: 'The run command or job returns real findings, the input digest and run status. A failed job preserves access to the previous completed result.',
-    start: 'Start from the existing approved read-only inventory or captured Jammy export.',
-    decision: 'Distinguish capture time from assessment time and make the run and evidence revisions visible.',
+    problem: 'Show first-seen network evidence separately from authenticated package evidence. A network observation can create an asset record even before access to the endpoint is available.',
+    example: 'Import an approved lab DHCP or controller export, then collect installed packages on the enrolled Jammy VM. Keep an unenrolled device in Inventory pending.',
+    enough: 'One real discovery record reaches ERA and one enrolled VM produces trusted package inventory. After Apply, a separate run records the actual package version and service health.',
+    start: 'Agree with Omar on the existing asset and run response. Use the approved lab network source and the C05 connector already in the project.',
+    decision: 'Capture source and time for each observation, preserve identity across repeated observations and label failed or stale coverage explicitly.',
     improvement: ['Measure duration by phase over repeated saved runs.', 'The team can identify the slowest step before changing architecture.', 'Record stage timings under the same input and environment across runs.'],
-    artifacts: ['Executable runtime entry point', 'Jammy run manifest', 'findings and failure responses']
+    artifacts: ['Network source and job result', 'Asset and inventory response', 'Independent verification evidence']
   },
   A18: {
     problem: 'Three models are comparable only when they see the same eligible predictors, chronological folds and business threshold policy.',
@@ -119,31 +119,31 @@ const sprintTwoGuides = {
     artifacts: ['advisory-sample-manifest.json', 'field-comparison.csv', 'extractor-decision.md']
   },
   P10: {
-    problem: 'The operator needs one app screen that connects inventory, findings, priorities and evidence.',
-    example: 'Import the approved Jammy bundle, open one real finding, follow the vendor source and inspect the saved reassessment history.',
-    enough: 'ERA calls the application APIs and renders real outcomes. A teammate can start it from the pinned revision and test the URL. The D12 queue remains usable while course scores are pending.',
-    start: 'Get the current API and UI running, then put one real imported finding on screen.',
-    decision: 'Make Unknown, invalid input and unavailable services explicit in the UI. Integrate AI through A10.',
+    problem: 'The browser needs a single trace from the network source to the patch verification evidence. Each stage must show its own status.',
+    example: 'Start an approved discovery job, follow the lab VM into Assets, open its finding and compare Applied with Verified.',
+    enough: 'Discovery, Assets and Patch Plan are reachable in the actual ERA app. The same asset ID connects runs and evidence, and missing inventory or approval is visible.',
+    start: 'Build on P06 and the existing Assets integration. Wire one live observation first, then reuse the finding screen and runner boundary.',
+    decision: 'Keep browser orchestration on the API and existing job boundary. Use explicit states for discovered, inventoried, awaiting approval, Applied and Verified.',
     improvement: ['Add a same-cohort rank-change view.', 'Analysts can see material movement without comparing unrelated lists.', 'Ask a teammate to identify a changed item and explain it with and without the view.'],
-    artifacts: ['Pinned API and frontend build', 'tested browser URL', 'approved upload and UI smoke checks']
+    artifacts: ['Runnable ERA browser build', 'Asset and Patch Plan views', 'Verification status tied to evidence']
   },
   A11: {
-    problem: 'A fluent answer can propose a fix when the evidence does not support it. The analyst needs a precise source or a specific request for evidence.',
-    example: 'Ask about a supported Jammy fix and then ask a question for which the finding has no confirmed release.',
-    enough: 'The app shows one supported answer resolving to an exact source and one missing-evidence response with the requested field.',
-    start: 'Run the A09 handler on one D14 excerpt and one deliberately incomplete case.',
-    decision: 'Return the finding ID, source revision or missing field through the same response shape used by A10.',
+    problem: 'A confident answer can overstate what the available evidence supports.',
+    example: 'Ask one supported question and one question with a missing release or package version.',
+    enough: 'The ERA UI shows the actual citation and a specific evidence request through the existing AI contract.',
+    start: 'Exercise the existing A09 handler on one reviewed and one incomplete input.',
+    decision: 'Validate the evidence revision and surface the exact missing field in chat and the brief.',
     improvement: ['Compare two sizes of citation spans.', 'A shorter passage can make evidence faster to verify.', 'Have reviewers score citation correctness and time to verify across the same questions.'],
-    artifacts: ['Grounded response and validation check', 'missing-evidence response shown in ERA']
+    artifacts: ['Verified cited-answer response', 'Missing-evidence response']
   },
   A13: {
-    problem: 'A demo with only answerable questions can hide unsupported claims and poor abstention. Review needs mixed questions and an independent answer key.',
-    example: 'Include a question with conflicting advisory revisions and one with sufficient evidence. Use the same frozen questions for raw retrieval and the grounded assistant.',
-    enough: 'Twelve reviewed cases with source support, abstention, analyst usefulness and CPU latency, including failure examples for P11.',
-    start: 'Draft the answer key and acceptable abstention reasons before opening assistant responses.',
-    decision: 'Agree the scoring rubric, reviewer disagreement resolution and when evidence-only output is preferable.',
-    improvement: ['Measure reviewer agreement on a small subset.', 'Disagreement can reveal a vague rubric or unclear evidence.', 'Compare independent scores and record how differences were resolved.'],
-    artifacts: ['frozen-questions.jsonl', 'assistant-scorecard.csv', 'p11-acceptance-cases.jsonl']
+    problem: 'A reviewer needs a concise explanation of the selected finding, its operational impact and the next evidence check. Every generated claim should stay grounded in the finding.',
+    example: 'Open one assessed Jammy finding and generate a brief in ERA. Repeat with one incomplete finding and check how the brief handles the missing field.',
+    enough: 'A teammate can click Generate Finding Brief and see a real response, impact, next review step and available sources, with a clear gap when needed.',
+    start: 'Reuse the already working chat retrieval and model runtime on the same P10 finding ID.',
+    decision: 'Choose the smallest stable output that supports review. Keep the AI action read-only.',
+    improvement: ['Add a stale-brief state when the finding evidence changes.', 'The analyst can see when a saved brief needs a fresh read.', 'Replay one evidence revision and check that the old brief is labelled before regeneration.'],
+    artifacts: ['Callable brief generator', 'Brief response for two real finding states', 'Working P10/A10 interaction']
   }
 };
 
@@ -155,15 +155,16 @@ const sprintTwoResearch = {
   ],
   Shams: [
     ['D19', 'Which features were available at the prediction cutoff?', 'Check a late-edited record and an immature label with Amr and Mahrous.', 'Apply the field-level rule in the dataset build and verify one missing value.', 'Before release of the frozen splits'],
-    ['C24', 'When is a runtime result safe to call fresh?', 'Compare a completed read-only run, stale replay and interrupted run with Omar.', 'Agree the status vocabulary and which manifest records support each state.', 'Before runtime integration']
+    ['C24', 'What proves identity, installed versions and a verified fix?', 'Compare a network observation, one authenticated inventory and a fresh post-patch collection with Omar.', 'Agree the asset ID and source fields, Inventory pending state and the independent verification check.', 'Before runtime integration']
   ],
   Omar: [
     ['A18', 'When does the model add value over the rule?', 'Review ranking gains, unstable cohorts and score coverage with Shams.', 'Record the selection rule and a fallback decision for inconclusive results.', 'Before locking the model'],
-    ['P10', 'What can the analyst infer from each queue?', 'Review the upload states and an Unknown with Hams and Mahrous.', 'Agree copy and actions for baseline, model, policy and no-model states.', 'Before the walkthrough']
+    ['P10', 'What can the analyst infer from each asset and patch state?', 'Review discovery and inventory evidence with Shams, then check the plan and runner results with Mahrous and Amr.', 'Agree labels for Inventory pending, awaiting approval, Applied and Verified.', 'Before the walkthrough']
   ],
   Hams: [
     ['A11', 'Which citation is enough to support a fix?', 'Review the release, evidence freshness and a withheld case with Amr.', 'Record the minimum citation and abstention rules for the response contract.', 'Before A10 integration'],
-    ['A04', 'Can the classifier return the two fields Omar needs?', 'Call the existing model or baseline on a reviewed description and on sparse text.', 'Share the real response and expected fallback with Omar.', 'Before wiring the finding UI']
+    ['A04', 'Can the classifier return the two fields Omar needs?', 'Call the existing model or baseline on a reviewed description and on sparse text.', 'Share the real response and expected fallback with Omar.', 'Before wiring the finding UI'],
+    ['A13', 'What makes the generated brief useful in review?', 'Review one grounded brief and one incomplete case in the same finding view with Omar and Mahrous.', 'Ship a short summary, impact and next review step with visible sources or an evidence gap.', 'Before C16 rehearsal']
   ],
   Amr: [
     ['D03', 'Which source revisions can the team reproduce?', 'Review source dates, usage terms, external references and hashes with Shams.', 'Record the usable handoff boundary and sources requiring re-download.', 'Before the first dataset handoff'],

@@ -8,9 +8,9 @@ const sprintTwoMvpAi = [
     goal: 'Accept a vulnerability description and return its technical category and impact tags in a format Omar can call and display.',
     inputs: ['A01 category and impact labels, previously reviewed descriptions and the existing classifier baseline or checkpoint if available.'],
     research: 'Which existing classifier can run on the demo workstation with the agreed JSON contract?',
-    build: ['Wrap the available baseline or checkpoint in a local predict function or service. Reuse the existing implementation and label definitions.', 'Accept the description as text. Return category and impact tags, a model version and an explicit insufficient-text state when appropriate. Share one request and response with Omar immediately.', 'Run the classifier for one reviewed description and one sparse description. Wire the output to the same demo finding through A10.'],
+    build: ['Wrap the available baseline or checkpoint in a local predict function or service. Reuse the existing implementation and label definitions.', 'Accept the description as text. Return category and impact tags, a model version and an explicit insufficient-text state when appropriate. Share one request and response with Omar immediately.', 'Run the classifier on multiple reviewed advisory descriptions and a sparse input. Show live type and impact tags on selectable findings through A10.'],
     deliverables: ['Runnable inference module and locally loadable model or baseline', 'Versioned request and response example compatible with A01', 'Passing contract smoke tests on reviewed and insufficient text'],
-    verify: ['A teammate starts the inference module and gets category and impact from a real description. Missing text produces the expected fallback. The output is model enrichment and leaves the applicability verdict intact.'],
+    verify: ['A teammate opens two different real findings and sees type and impact produced for each description. Missing text produces the expected fallback. The output is model enrichment and leaves the applicability verdict intact.'],
     handoff: 'Hams owns inference. Omar consumes the interface and shows its tags in the existing finding view.'
   },
   {
@@ -27,15 +27,15 @@ const sprintTwoMvpAi = [
   },
   {
     id: 'A10', owner: 'Omar', stream: 'ai', kind: 'era', weight: 2,
-    support: ['Hams', 'Mahrous'], workTypes: ['Build', 'Integration', 'Testing'], depends: ['A04', 'A09', 'A11', 'P10'],
-    title: 'Integrate the classifier and chatbot into the demo build',
-    goal: 'Make the finding UI call Hams’s classifier and chatbot through the existing API boundary and render the returned evidence.',
-    inputs: ['The A04 and A09 live interfaces, the A11 missing-evidence behavior, the P10 finding view and the P11 gateway boundaries.'],
-    research: 'Can the existing UI and gateway accept both responses without changing the finding verdict or evidence links?',
-    build: ['Wire the finding view to the classifier and render its category and impact tags. Wire the assistant UI to the live chat handler and render its source links.', 'Use the same approved finding ID for both calls. Add a clear unavailable or insufficient-data state and keep the assistant strictly read-only.', 'From the pinned demo build, exercise both flows and hand Mahrous the exact startup steps and passing checks for C16.'],
-    deliverables: ['Finding UI with live classifier output and assistant UI with live cited answers', 'Passing API/UI smoke check for both features and a documented fallback state'],
-    verify: ['A second teammate opens a real Jammy finding and sees inferred tags, sends a question, and opens the returned source. If a path still uses a demo stub or is unavailable, record it as pending integration.'],
-    handoff: 'Omar owns the application wiring. Mahrous repeats the integrated flow at C16 acceptance.'
+    support: ['Hams', 'Mahrous'], workTypes: ['Build', 'Integration', 'Testing'], depends: ['A04', 'A09', 'A11', 'A13', 'P10'],
+    title: 'Integrate live classifier, chat and Finding Brief into ERA',
+    goal: 'Show real AI inference and generation on an actual finding from the integrated workflow.',
+    inputs: ['Existing A04 and A09 interfaces, A11 validation, A13 brief generation and the P10 finding view.'],
+    research: 'Can the current finding UI show all three AI results using the same stable finding ID while keeping the asset and patch workflow independent?',
+    build: ['Keep the existing classifier and chatbot wiring. Render type, impact, a live answer and source links in the finding view.', 'Connect a separate Generate Finding Brief action to the A13 response. Show the summary, impact, next review step and cited evidence or the actual evidence gap.', 'Handle loading and unavailable states for each action. Use the pinned demo build and the same finding ID across the AI calls.'],
+    deliverables: ['Live classifier tags, grounded chat and on-demand Finding Brief in the ERA app'],
+    verify: ['A teammate uses all three AI actions from one real finding, opens the sources and checks a missing-evidence case. AI actions leave the existing Patch Plan and approval state unchanged.'],
+    handoff: 'Omar owns the browser integration. Hams owns inference and generation. Mahrous checks the result in C16.'
   }
 ];
 
@@ -59,11 +59,11 @@ const sprintTwoMvpAiGuides = {
     artifacts: ['Chat runtime entry point', 'Pinned model and evidence configuration', 'Real chat response fixture']
   },
   A10: {
-    problem: 'A standalone AI service supplies useful responses only after the application calls it and renders its result against the right finding.',
-    example: 'Open one Jammy finding, inspect its generated tags, ask a question and open the source returned by the local chatbot.',
-    enough: 'Both features are callable through the demo application, reuse the same finding, and give a clear response when a dependency is unavailable.',
-    start: 'Agree the response shapes with Hams and wire one screen to the two local interfaces.',
-    decision: 'Keep predicted tags separate from authoritative matching and display source links beside the answer.',
+    problem: 'The findings view needs to show the classifier, chat and generated brief on the actual selected finding.',
+    example: 'Open one Jammy finding, inspect its inferred tags, ask a new question, then generate the Finding Brief and open its sources.',
+    enough: 'All three AI actions run in the ERA browser view and show a clear state if the local runtime or evidence is unavailable.',
+    start: 'Continue the existing classifier and chat wiring while Hams hands over the separate brief response.',
+    decision: 'Keep predicted tags and brief claims separate from the authoritative finding, and show sources alongside generated claims.',
     improvement: ['After Working Prototype acceptance, add a regression case for a stale evidence revision.', 'An explicit stale state makes revisions visible to the analyst.', 'Replay a revised source and check which version the UI displays.'],
     artifacts: ['Finding and assistant UI integration', 'API integration tests', 'Demo smoke-test record']
   }
