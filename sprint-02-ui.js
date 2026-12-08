@@ -19,7 +19,7 @@ const sprintTwo = {
       heading: 'Connect lab evidence to a defensible patch queue.',
       role: 'Own the CET433 evaluation baseline and package graph (D12), the reassessment follow-through (D13), the matching benchmark evidence (D15), and the final Jammy walkthrough (C16).',
       team: 'Review the data and fixed split with Shams, give Omar the ranking contract and use Amr’s vendor evidence for the grouping decisions.',
-      handoff: 'A frozen evaluation plan, an evidence-linked package graph and a reproducible before/after demo.',
+      handoff: 'A frozen evaluation plan, an evidence-linked package graph and the signed-off C16 workflow against one pinned build.',
       skills: 'Temporal evaluation, patch grouping, risk policy and reproducibility.',
       waiting: 'Start with the saved D12 Jammy run and the D13 review branch. Use labelled reference cases to agree the expected graph behavior.',
       acceptance: 'Show one affected finding in the ranked and grouped view, one explicit Unknown and one explainable D13 update.'
@@ -37,7 +37,7 @@ const sprintTwo = {
       heading: 'Train the rankers and put the results in the product.',
       role: 'Own the CET433 ranking models, the app upload and comparison view, and the agent-versus-script CVE ingestion experiment.',
       team: 'Use the shared feature and output contracts. Ship the platform route against a reference response while the ranking models are running. Own the ingestion study independently from Hams’s assistant workflow.',
-      handoff: 'Versioned predictions and explanations, an analyst-facing upload flow, and an ingestion comparison with a keep-or-drop decision.',
+      handoff: 'A runnable P10 analyst screen, versioned predictions and explanations, and an independent ingestion comparison with a keep-or-drop decision.',
       skills: 'Tabular ML, temporal cross-validation, SHAP, typed API integration and source extraction evaluation.',
       waiting: 'Build the model pipelines and upload acceptance checks against a labelled development bundle.',
       acceptance: 'A teammate uploads unseen data and sees comparable rankings, source references and honest fallback states.'
@@ -115,13 +115,13 @@ const sprintTwoTasks = [
   },
   {
     id: 'P10', owner: 'Omar', stream: 'platform', kind: 'course', weight: 3,
-    support: ['Mahrous', 'Shams'], workTypes: ['Build', 'Integration'], depends: ['A18', 'D12', 'D14'],
+    support: ['Mahrous', 'Shams'], workTypes: ['Build', 'Integration'], depends: ['A18', 'D12', 'D13', 'D14', 'C24'],
     title: 'Ship asset upload and a working comparison view',
     goal: 'Let an analyst upload an approved asset export, inspect the ranked patch shortlist and compare the baseline with the evaluated model.',
     inputs: ['Existing ERA triage and applicability outputs, the versioned scoring contract and a regrouped patch shortlist from Mahrous.'],
     research: 'What does the analyst need on screen to understand a changed rank, a missing score or a blocked fix?',
-    build: ['Accept a sanitized asset CSV or JSON sample and validate its format and scope. Reuse the existing applicability and priority APIs; consume a stable score/graph interface while components are in development.', 'Show CVSS-only and model ranks, the separate ERA policy queue, evidence and release-specific fix references, and explicit Unknown, missing-score and unavailable-model states.', 'Make the deterministic D12 fallback visible. Link the grounded-assistant response if its contract is ready and keep ranking review usable by itself.'],
-    deliverables: ['Asset-upload API and UI route', 'Sanitized unseen upload sample and screenshot or short recording', 'Baseline, model and fallback acceptance evidence'],
+    build: ['Accept a sanitized asset CSV or JSON sample and validate its format and scope. Reuse the existing applicability and priority APIs; consume a stable score/graph interface while components are in development.', 'Show CVSS-only and model ranks, the separate ERA policy queue, evidence and release-specific fix references, and explicit Unknown, missing-score and unavailable-model states.', 'Integrate D12, D14 and C24 in the analyst screen first. Test the deterministic D12 path while A18 is training. Open the D13 revision trace from the selected finding and add a matching grounded answer when its contract is ready.'],
+    deliverables: ['Asset-upload API and one runnable triage screen using real Jammy evidence', 'Sanitized unseen upload sample and screenshot or short recording', 'Baseline, model and fallback acceptance evidence', 'Pinned build, local start steps and a tested finding-to-evidence link'],
     verify: ['Use unseen input, valid and invalid uploads, an Unknown, and a missing model score. Confirm context labels, evidence links and unchanged deterministic fallback.'],
     handoff: 'Provide the working screen and replay instructions for team demo and course defense.'
   },
@@ -151,14 +151,14 @@ const sprintTwoTasks = [
   },
   {
     id: 'C16', owner: 'Mahrous', stream: 'cyber', kind: 'era', weight: 2,
-    support: ['Shams', 'Amr', 'Omar'], workTypes: ['Integration', 'Testing'], depends: ['D12', 'D13', 'D14', 'D15', 'C24'],
+    support: ['Shams', 'Amr', 'Omar'], workTypes: ['Integration', 'Testing'], depends: ['D12', 'D13', 'D14', 'D15', 'C24', 'P10'],
     title: 'Prove the live Jammy evidence-to-priority flow',
     goal: 'Run ERA on an approved Ubuntu VM and show a change that reaches the analyst’s shortlist.',
     inputs: ['The saved D12 Jammy run, the D13 review branch, Shams’s scoped runtime and Amr’s reviewed fix evidence.'],
     research: 'Which evidence revision changed the priority or verdict and which findings were unaffected by the update?',
     build: ['Verify D12 and D13 entry points and pin the usable revision. Review any open D03, D12 and D15 handoffs at kickoff and record which checks depend on them. Capture fresh read-only VM inventory with Shams and preserve a sanitized export, timestamp and digest.', 'Run asset assessment through verdicts, the ranked and grouped queue and evidence links. Replay the saved rsync advisory-change case as a labelled replay and show the resulting before/after state and one unrelated finding.', 'Run the UI against the same delivered evidence bundle. While integration is pending, prove each completed stage from the saved bundle and write down the outstanding live check. Record the VM run and replay separately and show one Unknown with a targeted evidence request.'],
-    deliverables: ['Sanitized Jammy input and run manifest', 'Ranked findings and before/after reassessment trace', 'Reproduction steps and short team demo'],
-    verify: ['A teammate repeats the saved run, identifies one traceable rank or verdict change and distinguishes fresh VM evidence from the saved advisory replay. Record any unavailable live lab check.'],
+    deliverables: ['Sanitized Jammy input and run manifest', 'Ranked findings and before/after reassessment trace', 'Pinned build and local start steps, short demo and acceptance checklist'],
+    verify: ['A second operator starts the pinned build on the demo workstation and completes the P10 walkthrough against the same Jammy evidence manifest. They identify one traceable rank or verdict change and distinguish fresh VM evidence from the saved advisory replay. Record any unavailable live lab check.'],
     handoff: 'Share the evidence bundle and walkthrough with the five-person team and link the approved subset from the course demo.'
   },
   {
@@ -261,10 +261,10 @@ const sprintTwoTasks = [
 
 const sprintTwoById = Object.fromEntries(sprintTwoTasks.map(task => [task.id, task]));
 const sprintTwoCheckpoints = [
-  ['Wed 9 Dec · 20:00', 'Agree the ranking schema and evaluation protocol. Confirm the Jammy scope, sample the public feeds and start the UI and assistant on labelled development inputs.'],
-  ['Thu 10 Dec · 20:00', 'Freeze the data and holdout. Compare CVSS-only with Logistic Regression, review Phase 1 materials and replay inventory and the first package group.'],
-  ['Fri 11 Dec · 20:00', 'Run the three algorithms and freeze the model and threshold. Verify the runtime, upload view, graph and vendor evidence before scoring the holdout.'],
-  [sprintTwo.deadline, 'Run the integrated ERA demo and rehearse the CET433 defense. Publish metrics and individual contributions. Attempt the stretch and team bonus once core evidence is complete.']
+  ['Wed 9 Dec · 20:00', 'Agree one model score contract and one Jammy run manifest. Pin a working application revision and check the VM and database access. Put one real finding on the triage screen.'],
+  ['Thu 10 Dec · 20:00', 'Wire C24, D12 and D14 into P10. Make one grouped fix and one Unknown explainable from the same Jammy evidence. Freeze the holdout and review Phase 1 materials in parallel.'],
+  ['Fri 11 Dec · 20:00', 'Rehearse the complete C16 walkthrough on one demo workstation and save the build, manifest and run notes. Freeze the course model and threshold before scoring the holdout.'],
+  [sprintTwo.deadline, 'Have a second operator start the pinned build and repeat the walkthrough. Present the measured CET433 results and individual contributions. Attempt the stretch and bonus after the core walkthrough passes.']
 ];
 
 function sprintTwoOwnerTasks(owner) {
@@ -300,12 +300,27 @@ function sprintTwoPlan(sub = '') {
     <p>Fresh approved Jammy inventory → evidence-backed verdicts → ranked and grouped patch shortlist → advisory-change replay and grounded evidence explanation.</p>
     <p><b>Starting point</b> · Reuse the recorded D12 Jammy run, ERA triage and D13 review work. Confirm the usable integration revision at kickoff and capture fresh VM evidence for Sprint 02.</p>
     <p><a class="button teal" href="${sprintWorkRoute('', 'both', sprintTwo.id)}">Open Sprint 02 in Execution</a> <a class="button soft" href="#sprint">Sprint 01</a> <a class="button soft" href="#delivery/week">Sprint 00</a></p></article>
+    ${sprintTwoProductDemo()}
     <div class="section-head"><h2>Team work packages</h2></div><p class="tagline">Points estimate relative effort. CET433 marks follow its rubric.</p><div class="week-owner-grid">${laneCards}</div>` +
     sprintTwoBacklogSummary() + sprintTwoCourseSummary() + `<div class="section-head"><h2>Meeting minutes</h2></div>
     <p>NM-01 records Mahrous’s D12 package grouping work. NM-02 records Omar’s A19 extraction comparison. NM-03 records Shams’s C24 automated runtime.</p>
     ${sprintTwoLinks(['D12', 'A19', 'C24'])}
     <div class="section-head"><h2>Checkpoints</h2><a href="sprint-template.md">ERA sprint template</a></div>${checkpoints}
     <article class="card"><h2>Sprint acceptance</h2>${list(sprintTwoAcceptance)}</article>`;
+}
+
+function sprintTwoProductDemo() {
+  return `<article class="card"><h2>Saturday deliverable · Runnable Jammy triage</h2>
+    <p>Run the API and analyst UI from one pinned build on one workstation. Use the approved Jammy VM as the evidence source. An operator starts from the run notes and follows one manifest through collection, findings, ranking and evidence review.</p>
+    ${table(['Operator action', 'Observable result', 'Delivery'], [
+      ['Load an approved Jammy inventory', 'A real inventory import or authorized run with its timestamp, digest and revision', 'C24 · Shams, P10 · Omar'],
+      ['Open the top priorities and review the source', 'One Affected finding, one Unknown, and a release-specific package action with linked evidence. Baseline and evaluated model are identified when both are available.', 'D12 · Mahrous, D14 · Amr, P10 · Omar'],
+      ['Replay the saved advisory change', 'The saved rsync example shows a before/after result, the evidence revision and one unrelated finding that stays stable', 'D13 and C16 · Mahrous'],
+      ['Ask why a finding is ranked or what evidence is missing', 'A grounded answer or evidence request for a finding in the same demo manifest, with its citation or reason for abstaining', 'A11 and A13 · Hams']
+    ])}
+    <p>Use the deterministic D12 queue if evaluated A18 scores are unavailable and label the comparison as pending. If assistant integration is unavailable, show the reproducible standalone run for the same finding IDs. Keep a labelled evidence replay available if the VM is unavailable. Record any live check still pending.</p>
+    <p><b>Hand over a runnable build.</b> Save the revision, local start steps, sanitized input, replay trace and a short walkthrough. Mahrous records C16 acceptance, Omar owns the integrated screen and a second operator repeats the workflow. A19 runs as an independent experiment.</p>
+    ${sprintTwoLinks(['C16', 'P10', 'C24', 'D12', 'D13', 'D14', 'A11', 'A13'])}</article>`;
 }
 
 const sprintTwoAcceptance = [
