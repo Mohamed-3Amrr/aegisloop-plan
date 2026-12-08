@@ -371,7 +371,7 @@ function sprintTwoBacklogSummary() {
 }
 
 function sprintTwoCourseSummary() {
-  return '<div class="section-head"><h2>CET433 Project 3 · AI Vulnerability Prioritization</h2></div>' +
+  return '<div class="section-head"><h2>CET433 Project 3 · AI Vulnerability Prioritization</h2><a href="#ai-prioritization">Open the course delivery plan</a></div>' +
     table(['Scope', 'Evidence to deliver', 'Owners'], [
       ['Phase 1 · 8 marks', 'Market case, point-in-time CVE features, KEV labels, leak-free EDA and a CVSS-only versus Logistic Regression baseline.', 'Mahrous · Shams · Omar'],
       ['Phase 2 · 12 marks', 'Three algorithms, temporal tuning and holdout, Precision@top 10%, EPSS, SHAP, drift, working asset upload, report and individual defense.', 'Mahrous · Shams · Omar'],
