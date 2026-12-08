@@ -17,7 +17,7 @@ const sprintTwo = {
   lanes: {
     Mahrous: {
       heading: 'Connect lab evidence to a defensible patch queue.',
-      role: 'Own the CET433 evaluation protocol and ERA policy comparison, the package grouping graph and the final Jammy walkthrough.',
+      role: 'Own the CET433 evaluation baseline and package graph (D12), the reassessment follow-through (D13), the matching benchmark evidence (D15), and the final Jammy walkthrough (C16).',
       team: 'Review the data and fixed split with Shams, give Omar the ranking contract and use Amr’s vendor evidence for the grouping decisions.',
       handoff: 'A frozen evaluation plan, an evidence-linked package graph and a reproducible before/after demo.',
       skills: 'Temporal evaluation, patch grouping, risk policy and reproducibility.',
@@ -124,6 +124,30 @@ const sprintTwoTasks = [
     deliverables: ['Asset-upload API and UI route', 'Sanitized unseen upload sample and screenshot or short recording', 'Baseline, model and fallback acceptance evidence'],
     verify: ['Use unseen input, valid and invalid uploads, an Unknown, and a missing model score. Confirm context labels, evidence links and unchanged deterministic fallback.'],
     handoff: 'Provide the working screen and replay instructions for team demo and course defense.'
+  },
+  {
+    id: 'D13', owner: 'Mahrous', stream: 'data', kind: 'era', weight: 2,
+    support: ['Omar', 'Shams', 'Amr'], workTypes: ['Integration', 'Testing'], depends: ['D03', 'D09', 'D12', 'P07'],
+    title: 'Close the revision-triggered reassessment handoff',
+    goal: 'Show that an evidence revision updates the relevant finding and leaves unrelated findings stable.',
+    inputs: ['Pinned D13 review branch and SQLite replay evidence, saved D12 Jammy rsync case, D03 update event and the P07 job boundary.'],
+    research: 'Which event and finding revisions prove that reassessment ran once and that the earlier explanation is stale?',
+    build: ['Record the branch, commit, migration and environment used. Run the approved saved replay and capture the before/after verdict, priority, evidence revision and unaffected comparison finding.', 'Repeat the same event and check idempotency. Check the PostgreSQL path in an authorized test environment when available and record its status separately from SQLite.'],
+    deliverables: ['Revision replay trace with an unaffected finding and duplicate-event check', 'Environment and migration record with separate SQLite and PostgreSQL outcomes'],
+    verify: ['Stable replay IDs show which records changed and which stayed stable. Record PostgreSQL as pending if the authorized environment is unavailable.'],
+    handoff: 'Give Omar the environment and job handoff, and use the verified replay trace in C16.'
+  },
+  {
+    id: 'D15', owner: 'Mahrous', stream: 'data', kind: 'era', weight: 2,
+    support: ['Amr', 'Shams'], workTypes: ['Research', 'Testing'], depends: ['D05', 'D09'],
+    title: 'Close the matching benchmark evidence for the demo',
+    goal: 'Show an independent check of the applicability decisions used for Jammy triage.',
+    inputs: ['D15 vendor evidence review and existing gold set, the D05/D09 applicability boundary and the pinned evaluation revision.'],
+    research: 'Which verdict or reason-code errors would change whether a real finding reaches the analyst queue?',
+    build: ['Freeze a reviewed subset covering Affected, Not Affected and Unknown. Preserve authoritative evidence and have a reviewer check disputed labels without relying on model output.', 'Replay supported cases against the pinned matcher. Count results by verdict, document mismatches and list cases awaiting evidence or review.'],
+    deliverables: ['Pinned benchmark subset and label-evidence notes', 'Verdict-level results and mismatch review linked from the C16 demo'],
+    verify: ['A teammate can trace each reviewed label back to its source and reproduce the reported counts. Separate expected labels, observed outcomes and pending checks.'],
+    handoff: 'Give C16 the cases and results supporting its applicability claims.'
   },
   {
     id: 'C16', owner: 'Mahrous', stream: 'cyber', kind: 'era', weight: 2,
@@ -260,10 +284,7 @@ function sprintTwoPlan(sub = '') {
     `<p class="tagline">8–12 December 2026 · Final review ${esc(sprintTwo.deadline)}</p>` + tabs;
   const checkpoints = table(['Checkpoint (Cairo)', 'Review'], sprintTwoCheckpoints);
   if (profile) {
-    return head + `<article class="card simple-objective"><span class="label">YOUR OBJECTIVE</span><h2>${esc(profile.heading)}</h2>
-      <p>${esc(profile.role)}</p><p><b>Start here</b> · ${esc(profile.waiting)}</p><p><b>What you hand over</b> · ${esc(profile.handoff)}</p>
-      <p><b>Evidence of completion</b> · ${esc(profile.acceptance)}</p><p><a class="button teal" href="${sprintWorkRoute(owner, 'both', sprintTwo.id)}">Open ${owner}’s Sprint 02 in Execution</a></p></article>
-      <div class="section-head"><h2>Owned work</h2></div>
+    return head + sprintTwoResponsibility(owner) + `<div class="section-head"><h2>Owned work</h2></div>
       ${sprintTwoOwnerTasks(owner).map(task => sprintTwoTaskCard(task, task === selected)).join('')}
       <details class="decision"><summary><h3>Team handoffs and checkpoints</h3></summary><div class="body"><p>${esc(profile.team)}</p>${checkpoints}</div></details>`;
   }
@@ -283,7 +304,7 @@ function sprintTwoPlan(sub = '') {
     sprintTwoBacklogSummary() + sprintTwoCourseSummary() + `<div class="section-head"><h2>Meeting minutes</h2></div>
     <p>NM-01 records Mahrous’s D12 package grouping work. NM-02 records Omar’s A19 extraction comparison. NM-03 records Shams’s C24 automated runtime.</p>
     ${sprintTwoLinks(['D12', 'A19', 'C24'])}
-    <div class="section-head"><h2>Checkpoints</h2></div>${checkpoints}
+    <div class="section-head"><h2>Checkpoints</h2><a href="sprint-template.md">ERA sprint template</a></div>${checkpoints}
     <article class="card"><h2>Sprint acceptance</h2>${list(sprintTwoAcceptance)}</article>`;
 }
 
@@ -303,10 +324,10 @@ function sprintTwoLinks(ids) {
 
 function sprintTwoBacklogSummary() {
   const scope = [
-    ['Sprint 01 continuation', ['D03', 'D11', 'D12', 'D14', 'P10']],
+    ['Sprint 01 continuation', ['D03', 'D11', 'D12', 'D13', 'D14', 'D15', 'P10']],
     ['Existing packages with Sprint 02 deliverables', ['C16', 'A11', 'A13']],
     ['New work in the existing categories', ['D19', 'D20', 'D21', 'A18', 'A19', 'C24']],
-    ['Check at kickoff', ['D13', 'D15', 'D16', 'A17']]
+    ['Check at kickoff', ['D16', 'A17']]
   ];
   return `<div class="section-head"><h2>Project backlog and Sprint 02 scope</h2></div>
     <div class="table-wrap"><table><thead><tr><th scope="col">Work in this sprint</th><th scope="col">Backlog packages</th></tr></thead>
@@ -329,38 +350,38 @@ function sprintTwoOptional(task) {
 }
 
 function sprintTwoResponsibility(owner) {
-  const profile = sprintTwo.lanes[owner];
-  const rows = {
-    owned: sprintTwoOwnerTasks(owner),
-    supporting: sprintTwoTasks.filter(task => task.support.includes(owner)),
-    questions: []
-  };
-  return responsibilityOverview(owner, rows, {
+  const href = id => '#sprint-02/' + id;
+  const questions = sprintTwoResearch[owner].map(([id, title, context, closeWith, timing]) => ({
+    id, kind: 'Research decision', title, context, closeWith, timing, href: href(id), linkLabel: 'Open ' + id + ' sprint guide'
+  }));
+  return sprintOwnerGuide({
     sprint: sprintTwo,
-    profile: {
-      ...profile,
-      start: rows.owned.slice(0, 2).map(task => [task.id, task.title]),
-      route: 'Use the first checkpoint to confirm readiness, then test each handoff with the receiving owner.',
-      boundary: 'Use the evidence and interfaces named in your Sprint 02 packages. Keep assumptions, data gaps and measured outcomes visible.'
-    },
-    intro: 'Open each task for the input, build plan, review evidence and expected output.',
-    prerequisites: profile.waiting,
-    map: rows.owned.map(task => task.id + ' · ' + task.title).join(' / '),
-    skills: profile.skills,
-    acceptance: profile.acceptance
+    owner,
+    profile: sprintTwo.lanes[owner],
+    start: sprintTwoOwnerTasks(owner).slice(0, 2).map(task => ({ id: task.id, title: task.title, href: href(task.id) })),
+    questions,
+    ownedHref: sprintWorkRoute(owner, 'owned', sprintTwo.id),
+    supportHref: sprintWorkRoute(owner, 'support', sprintTwo.id),
+    backlogHref: '#work/owned-' + owner
   });
 }
 
 function sprintTwoTaskCard(task, open = false) {
-  const section = (id, title, subtitle, content, expanded = false) =>
-    `<div id="task-${id}-${task.id}" class="task-section-anchor">${executionSection(title, subtitle, content, expanded)}</div>`;
+  const guide = sprintTwoGuides[task.id];
+  const original = originalExecutionTasks[task.id];
+  const scope = original ? (sprintOneTaskIds.has(task.id) ? 'Sprint 01 continuation' : 'Existing backlog task') : 'New backlog task';
+  const ownerLink = `<a href="#sprint-02/${task.owner}">${task.owner}'s sprint plan</a>`;
+  const projectLinks = original
+    ? `<a href="#work/${task.id}">Full backlog task</a> · <a href="handoffs/tasks/${task.id}.reference.json" download>Download the existing reference</a>`
+    : `<a href="#workflow/${task.id}">Project dependencies</a>`;
   const groups = [
-    ['inputs', 'Inputs & examples', 'What you need to start', list(task.inputs) + sprintTwoLinks(task.depends), true],
-    ['research', 'Research', 'Question to investigate', '<p>' + esc(task.research) + '</p>'],
+    ['inputs', 'Inputs & examples', 'What you need to start', list(task.inputs) + sprintTwoLinks(task.depends) + `<h4>Reference case</h4><p>${esc(guide.example)}</p>`, true],
+    ['research', 'Research', 'Decision and evidence to compare', `<p>${esc(task.research)}</p><p>${esc(guide.start)}</p><p>${esc(guide.decision)}</p>`],
     ['build', 'Build', 'Suggested implementation steps', list(task.build, true)],
     ['test', 'Test & acceptance', 'Evidence to show in review', list(task.verify)],
-    ['output', 'Output & handoff', 'Files or documented equivalents', list(task.deliverables) +
-      `<p>${esc(task.handoff)}</p>${task.support.length ? '<p><b>Supporting teammates</b> · ' + esc(task.support.join(', ')) + '</p>' : ''}`]
+    ['output', 'Output files', 'Agreed deliverables and suggested filenames', list(task.deliverables) + `<h4>Suggested artifact names</h4>${list(guide.artifacts)}`],
+    ['handoff', 'Support & handoff', 'Who helps, reviews and uses the output',
+      `<p>${esc(task.handoff)}</p><p><b>Supporting teammates</b> · ${esc(task.support.join(', '))}</p><p>${ownerLink} · ${projectLinks}</p>`]
   ];
   if (task.stretch) {
     groups.push(['stretch', 'Optional stretch · ' + task.stretchWeight + ' pts', 'Asset criticality', '<p>' + esc(task.stretch) + '</p>']);
@@ -372,19 +393,11 @@ function sprintTwoTaskCard(task, open = false) {
       'Hand the graph and grouped actions to Omar for P10. Use them in the C16 demo and compare the number of distinct actions with per-CVE review.'
     ]) + sprintTwoLinks(['D14', 'C23'])]);
   }
-  const original = originalExecutionTasks[task.id];
-  const packageLabel = original ? (sprintOneTaskIds.has(task.id) ? 'Sprint 01 continuation' : 'Existing backlog task') : 'New backlog task';
-  const meetingLabel = task.meetingNote ? ' · ' + task.meetingNote : '';
-  const projectLink = original ? '<a href="#work/' + task.id + '">Full backlog task</a>' : '<a href="#workflow/' + task.id + '">Dependencies</a> · <a href="#outputs/' + task.id + '">Expected output</a>';
-  return `<details class="task" id="task-${task.id}" ${open ? 'open' : ''}><summary>
-    <span class="task-id">${task.id}</span><div class="task-title">${esc(task.title)}<small>${task.owner} · ${names[task.stream]}</small>
-    <span class="schedule-tags"><span class="schedule-tag ${sprintTwoOptional(task) ? 'later' : 'first'}">${esc(packageLabel + meetingLabel)} · ${esc(sprintTwo.kinds[task.kind])} · ${task.weight} pts</span></span>
-    <span class="task-outside-brief"><span><b>To deliver:</b> ${esc(task.deliverables.join(' · '))}</span></span></div>
-    <div class="summary-status"><span class="label">Planned</span></div></summary>
-    <div class="task-body clarity-pilot" data-task-brief="${task.id}"><header class="clarity-intro"><span class="kicker">SPRINT 02 · ${task.id}</span>
-    <h2>${esc(task.goal)}</h2><p><a href="#sprint-02/${task.owner}">${task.owner}’s plan</a> ·
-    ${projectLink}</p></header>
-    <nav class="task-section-nav" aria-label="${task.id} sections">${groups.map(([id, title]) =>
-      `<a href="#task-${id}-${task.id}" data-task-section="task-${id}-${task.id}">${title}</a>`).join('')}</nav>
-    ${groups.map(group => section(...group)).join('')}</div></details>`;
+  return sprintTaskGuide(task, guide, {
+    sprint: sprintTwo.label,
+    scope: task.meetingNote ? scope + ' · ' + task.meetingNote : scope,
+    stream: names[task.stream],
+    kind: sprintTwo.kinds[task.kind],
+    optional: sprintTwoOptional(task)
+  }, groups, open);
 }

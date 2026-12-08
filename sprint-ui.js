@@ -273,7 +273,7 @@ function sprintResponsibilityOverview(owner) {
 }
 
 function sprintWorkRoute(owner,role='both',id=sprintOne.id) {
-  return '#work/'+[id,owner,owner&&role!=='both'?role:''].filter(Boolean).join('-');
+  return '#work/'+[id,owner,owner&&(id===sprintTwo.id||role!=='both')?role:''].filter(Boolean).join('-');
 }
 
 const executionSprints = {
@@ -288,6 +288,6 @@ function getWorkSprint(id) {
 function parseSprintWorkRoute(sub) {
   const match = sub.match(/^(sprint-0[12])(?:-(Shams|Amr|Mahrous|Hams|Omar)(?:-(owned|support|both))?)?$/);
   if (!match) return null;
-  const [, id, owner = '', role = 'both'] = match;
-  return { id, owner, role };
+  const [, id, owner = '', role] = match;
+  return { id, owner, role: role || (id===sprintTwo.id && owner ? 'owned' : 'both') };
 }
