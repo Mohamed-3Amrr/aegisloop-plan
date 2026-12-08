@@ -163,7 +163,7 @@ const sprintTwoResearch = {
   ],
   Hams: [
     ['A11', 'Which citation is enough to support a fix?', 'Review the release, evidence freshness and a withheld case with Amr.', 'Record the minimum citation and abstention rules for the response contract.', 'Before P11 handoff'],
-    ['A13', 'What makes an abstention useful to an analyst?', 'Compare generic missing-evidence wording with a targeted request on reviewed questions.', 'Agree the scoring rubric and what Omar should surface in the UI.', 'Before final scoring']
+    ['A04', 'Can the classifier return the two fields Omar needs?', 'Call the existing model or baseline on a reviewed description and on sparse text.', 'Share the real response and expected fallback with Omar.', 'Before wiring the finding UI']
   ],
   Amr: [
     ['D03', 'Which source revisions can the team reproduce?', 'Review source dates, usage terms, external references and hashes with Shams.', 'Record the usable handoff boundary and sources requiring re-download.', 'Before the first dataset handoff'],

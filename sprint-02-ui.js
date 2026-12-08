@@ -4,8 +4,8 @@ const sprintTwo = {
   id: 'sprint-02',
   label: 'Sprint 02',
   phase: 'Real Data & Working Demo',
-  title: 'Sprint 02 — From Live Evidence to Patch Priorities',
-  goal: 'Collect fresh evidence from the approved Ubuntu Jammy VM, produce a real patch shortlist in ERA, and show how a CET433 model changes the order against a transparent baseline.',
+  title: 'Sprint 02 — ERA MVP Integration',
+  goal: 'Run ERA on approved Jammy evidence with a findings screen, a runnable classification model and a local LLM chatbot that cites its sources.',
   deadline: 'Saturday 12 December 2026, 20:00 Cairo time',
   kinds: {
     course: 'CET433 required',
@@ -38,22 +38,22 @@ const sprintTwo = {
     Omar: {
       demoContribution: 'P10 is the screen the team will use in the demo. Connect the real Jammy findings, priorities and evidence links, and show the baseline if the model scores are pending.',
       heading: 'Train the rankers and put the results in the product.',
-      role: 'Own the CET433 ranking models, the app upload and comparison view, and the agent-versus-script CVE ingestion experiment.',
-      team: 'Use the shared feature and output contracts. Ship the platform route against a reference response while the ranking models are running. Own the ingestion study independently from Hams’s assistant workflow.',
-      handoff: 'A runnable P10 analyst screen, versioned predictions and explanations, and an independent ingestion comparison with a keep-or-drop decision.',
+      role: 'Own the working P10 finding screen and A10 integration for the classifier and chatbot. Build the CET433 ranking model on the coursework track.' ,
+      team: 'Connect the approved Jammy input from Shams, vendor evidence from Amr and the live AI interfaces from Hams. Integrate the product while the coursework runs in parallel.',
+      handoff: 'A runnable demo build with P10 and working A10 integration for both AI features.',
       skills: 'Tabular ML, temporal cross-validation, SHAP, typed API integration and source extraction evaluation.',
-      waiting: 'Build the model pipelines and upload acceptance checks against a labelled development bundle.',
+      waiting: 'Agree the request and response shapes with Hams. Connect the first real Jammy finding and test the AI features against it.',
       acceptance: 'A teammate uploads unseen data and sees comparable rankings, source references and honest fallback states.'
     },
     Hams: {
-      demoContribution: 'Show a cited assistant answer for a finding from the demo, plus one case where the assistant asks for missing evidence. Use A13 to show how you checked the responses.',
-      heading: 'Make the evidence assistant work on real findings.',
-      role: 'Own local grounded retrieval and evidence requests, plus the independent answer-quality evaluation.',
-      team: 'Use fixed advisory excerpts and a versioned findings export so the assistant work can run in parallel with Omar’s platform and CET433 models. Give Omar the accepted response schema and examples for integration.',
-      handoff: 'An offline assistant demo, a scored evaluation pack and a response contract with citations and abstention.',
+      demoContribution: 'Ship two working components for the same P10 finding: a classifier that returns category and impact, and a local chatbot that cites retrieved evidence.',
+      heading: 'Ship classification and the local LLM chatbot.',
+      role: 'Own A04 classifier inference, the A09 local LLM chatbot and the A11 missing-evidence behavior inside the chatbot.',
+      team: 'Share the two runnable interfaces with Omar early. Use Amr’s advisory evidence and a finding from the same planned C16 walkthrough.',
+      handoff: 'Two runnable components with sample requests and responses, startup steps and passing MVP smoke checks.',
       skills: 'Grounded retrieval, citation validation, human evaluation and local model latency.',
-      waiting: 'Freeze the questions and evidence spans using existing A07/A09 artifacts and independently reviewed cases.',
-      acceptance: 'Demonstrate a supported answer with its source and an evidence request when the available evidence is insufficient.'
+      waiting: 'Run the available classifier on one description and one available local LLM on the chosen finding. Reuse existing design and baseline work.',
+      acceptance: 'Omar calls both components from the app. Show category and impact tags, a cited chatbot answer and an explicit missing-evidence response.'
     },
     Amr: {
       demoContribution: 'Give the team the versioned source records and the Ubuntu advisory that supports the fix shown in the demo. The finding must link back to the exact evidence.',
@@ -68,22 +68,23 @@ const sprintTwo = {
   }
 };
 
-const sprintTwoTasks = [
+const sprintTwoPackages = [
+  ...sprintTwoMvpAi,
   {
     id: 'D12', meetingNote: 'NM-01', owner: 'Mahrous', stream: 'data', kind: 'course', weight: 6, stretchWeight: 2,
     support: ['Shams', 'Omar', 'Amr'], workTypes: ['Build', 'Research', 'Testing'], depends: ['D09'],
-    title: 'Build the CET433 evaluation harness and CVSS baseline',
-    goal: 'Agree what the ranker predicts and how a vulnerability-management team will judge the patch shortlist.',
+    title: 'Ship deterministic patch ranking and a reusable CVSS baseline',
+    goal: 'Return a runnable patch priority shortlist and grouped package actions that P10 can display. Reuse the ranking output for the CET433 baseline.',
     inputs: ['CET433 Project 3 (pp. 1–2, 5 and 11), the existing D12 policy and a source-availability review with Amr and Shams.'],
     research: 'What does an observed KEV entry mean, and which errors cost the analyst time or leave high-risk work unseen?',
     build: ['Write the one-page proposal for an enterprise vulnerability-management team. Define the customer, patch backlog, Precision@top 10% and the business cost assumptions before training.', 'Freeze a prediction horizon and label cutoff with Shams after checking sample size. Document KEV as observed exploitation and how unlabeled CVEs and immature cohorts are handled.', 'Implement CVSS-only scores, deterministic ties and the shared top-budget metric for CVSS, model and EPSS score files. Publish a small known-answer example. Record the ERA D12 policy order separately for the real-asset demo.'],
-    deliverables: ['One-page proposal, role split and grading checklist', 'Evaluation protocol and ranking contract', 'Runnable CVSS baseline and shared metrics with a known-answer example', 'Package graph and grouped action JSON with D14 fix evidence'],
+    deliverables: ['Callable deterministic ranking with a known-answer check', 'Package graph and grouped action JSON with D14 fix evidence, loaded by P10', 'Versioned CVSS baseline and comparison contract for CET433'],
     verify: ['Omar can consume the feature/output contract. Shams can run the same evaluator for each scorer and reproduce the known-answer output. Select the operational threshold using training or validation only.'],
     stretch: 'Run the PDF stretch on the same eligible findings. Apply a versioned asset-criticality rule to frozen CVE scores, show why ranks moved, and preserve the existing applicability gates. Use a real Jammy row and a clearly labelled second asset profile.',
     handoff: 'Shams uses the protocol to freeze the split. Omar uses the same contract and comparison rule for model training.'
   },
   {
-    id: 'D19', owner: 'Shams', stream: 'data', kind: 'course', weight: 3,
+    id: 'D19', track: 'coursework', owner: 'Shams', stream: 'data', kind: 'course', weight: 3,
     support: ['Mahrous', 'Amr'], workTypes: ['Build', 'Testing'], depends: ['D12', 'D03', 'D11'],
     title: 'Build the publication-time dataset and leakage audit',
     goal: 'Give the models a real, legally usable dataset with a feature and label timeline the team can defend.',
@@ -95,7 +96,7 @@ const sprintTwoTasks = [
     handoff: 'Give Omar training/validation data and the inference schema. Keep the final labels sealed until the model and threshold are frozen.'
   },
   {
-    id: 'A18', owner: 'Omar', stream: 'ai', kind: 'course', weight: 4,
+    id: 'A18', track: 'coursework', owner: 'Omar', stream: 'ai', kind: 'course', weight: 4,
     support: ['Shams', 'Mahrous'], workTypes: ['Build', 'Experiment'], depends: ['D19'],
     title: 'Train and explain three temporal CVE rankers',
     goal: 'Give CET433 a reproducible trained baseline, two stronger candidates and a versioned scoring interface.',
@@ -107,7 +108,7 @@ const sprintTwoTasks = [
     handoff: 'Send predictions and model metadata to Shams for final scoring and use the same response shape in the ERA upload route.'
   },
   {
-    id: 'D20', owner: 'Shams', stream: 'data', kind: 'course', weight: 2,
+    id: 'D20', track: 'coursework', owner: 'Shams', stream: 'data', kind: 'course', weight: 2,
     support: ['Mahrous', 'Omar'], workTypes: ['Testing', 'Research'], depends: ['A18'],
     title: 'Publish the held-out scorecard and defense pack',
     goal: 'Make the gains, errors, drift and operational value independently explainable in the course defense.',
@@ -120,7 +121,7 @@ const sprintTwoTasks = [
   },
   {
     id: 'P10', owner: 'Omar', stream: 'platform', kind: 'course', weight: 3,
-    support: ['Mahrous', 'Shams'], workTypes: ['Build', 'Integration'], depends: ['A18', 'D12', 'D13', 'D14', 'C24'],
+    support: ['Mahrous', 'Shams'], workTypes: ['Build', 'Integration'], depends: ['D12', 'D13', 'D14', 'C24'],
     title: 'Ship asset upload and a working comparison view',
     goal: 'Let an analyst upload an approved asset export, inspect the ranked patch shortlist and compare the baseline with the evaluated model.',
     inputs: ['Existing ERA triage and applicability outputs, the versioned scoring contract and a regrouped patch shortlist from Mahrous.'],
@@ -156,7 +157,7 @@ const sprintTwoTasks = [
   },
   {
     id: 'C16', owner: 'Mahrous', stream: 'cyber', kind: 'era', weight: 2,
-    support: ['Shams', 'Amr', 'Omar'], workTypes: ['Integration', 'Testing'], depends: ['D12', 'D13', 'D14', 'D15', 'C24', 'P10'],
+    support: ['Shams', 'Amr', 'Omar'], workTypes: ['Integration', 'Testing'], depends: ['D12', 'D13', 'D14', 'D15', 'C24', 'P10', 'A10'],
     title: 'Prove the live Jammy evidence-to-priority flow',
     goal: 'Run ERA on an approved Ubuntu VM and show a change that reaches the analyst’s shortlist.',
     inputs: ['The saved D12 Jammy run, the D13 review branch, Shams’s scoped runtime and Amr’s reviewed fix evidence.'],
@@ -203,19 +204,19 @@ const sprintTwoTasks = [
     handoff: 'Mahrous uses the records for the grouping graph and Hams uses the cited snippets for answer validation.'
   },
   {
-    id: 'A11', owner: 'Hams', stream: 'ai', kind: 'era', weight: 5,
-    support: ['Amr', 'Mahrous'], workTypes: ['Build', 'Integration'], depends: ['A07', 'A09', 'D14'],
-    title: 'Run the grounded assistant on real ERA findings',
+    id: 'A11', owner: 'Hams', stream: 'ai', kind: 'era', weight: 2,
+    support: ['Amr', 'Mahrous'], workTypes: ['Build', 'Integration'], depends: ['A09', 'D14'],
+    title: 'Implement missing-evidence behavior in the chatbot',
     goal: 'Show a local answer that cites an exact vendor passage and a targeted evidence request for an Unknown.',
     inputs: ['A07 retrieval and A09 model artifacts, a fixed findings export and versioned Ubuntu advisory excerpts.'],
     research: 'Which evidence is sufficient to explain a priority or discuss a vendor-backed fix for the observed release?',
-    build: ['Reuse the local retrieval baseline and wire a standalone demo for one priority question, one supported fix question and one missing-evidence question.', 'Return finding ID, evidence revision, citations and explicit abstention or evidence request when support is insufficient. Validate claims against the retrieved excerpts.', 'Export sample responses and a stable response shape for P11. Demonstrate runtime and recorded limitations independently of platform UI availability.'],
-    deliverables: ['Working offline assistant demo and response examples', 'Versioned evidence bundle and citation-validation trace', 'Response contract for P11 integration'],
+    build: ['Add the insufficient-evidence outcome to the existing A09 response path. Return the finding ID and the specific missing field in the agreed response shape.', 'Use the validator to keep unsupported fix claims out of the answer. Run one supported and one missing-evidence case through the same handler.', 'Have Omar display the missing-evidence response in A10 and verify it on the selected demo finding.'],
+    deliverables: ['Missing-evidence branch implemented in the A09 runtime', 'Passing test for withheld fix and targeted evidence request', 'Response Omar can render through the same chat interface'],
     verify: ['Demonstrate a valid citation, a useful Unknown and a fix claim withheld when a release match is missing.'],
-    handoff: 'Omar can integrate the response contract after standalone acceptance. Hams prepares her own walkthrough for the ERA demo.'
+    handoff: 'Hams gives Omar the runnable response path and smoke-test inputs. Omar integrates it in A10.'
   },
   {
-    id: 'A13', owner: 'Hams', stream: 'ai', kind: 'era', weight: 3,
+    id: 'A13', deferred: true, owner: 'Hams', stream: 'ai', kind: 'era', weight: 3,
     support: ['Mahrous', 'Amr'], workTypes: ['Experiment', 'Testing'], depends: ['A11'],
     title: 'Measure citation coverage, abstention and analyst usefulness',
     goal: 'Make the assistant’s usefulness and failure cases visible on independently reviewed, answerable and unanswerable questions.',
@@ -227,7 +228,7 @@ const sprintTwoTasks = [
     handoff: 'Provide the demo decision and a review pack for the graduation project’s ongoing A11/A13/A17 evaluation.'
   },
   {
-    id: 'A19', meetingNote: 'NM-02', owner: 'Omar', stream: 'ai', kind: 'meeting', weight: 2,
+    id: 'A19', deferred: true, meetingNote: 'NM-02', owner: 'Omar', stream: 'ai', kind: 'meeting', weight: 2,
     support: ['Amr'], workTypes: ['Research', 'Experiment'], depends: ['D03'],
     title: 'Compare agentic CVE extraction with a deterministic script',
     goal: 'Find out whether an AI extraction step helps with public advisory intake on the same frozen sample.',
@@ -251,7 +252,7 @@ const sprintTwoTasks = [
     handoff: 'Mahrous uses the runtime for the scheduled demo and Omar consumes its status shape in the UI.'
   },
   {
-    id: 'D21', owner: 'Shams', stream: 'data', kind: 'bonus', weight: 2,
+    id: 'D21', deferred: true, owner: 'Shams', stream: 'data', kind: 'bonus', weight: 2,
     support: ['Mahrous', 'Omar'], workTypes: ['Experiment', 'Testing'], depends: ['D20', 'C16'],
     title: 'Show how a fixed patch budget changes what can be addressed',
     goal: 'Give the course team an extra demonstrable result tied to an analyst’s maintenance budget.',
@@ -264,16 +265,24 @@ const sprintTwoTasks = [
   }
 ];
 
+const sprintTwoTasks = sprintTwoPackages.filter(task => !task.deferred);
 const sprintTwoById = Object.fromEntries(sprintTwoTasks.map(task => [task.id, task]));
+const sprintTwoDeferredById = Object.fromEntries(sprintTwoPackages.filter(task => task.deferred).map(task => [task.id, task]));
+const sprintTwoCurrentAiIds = new Set(['A04', 'A09', 'A10', 'A11']);
 const sprintTwoCheckpoints = [
-  ['Wed 9 Dec · 20:00', 'Agree one model score contract and one Jammy run manifest. Pin a working application revision and check the VM and database access. Put one real finding on the triage screen.'],
-  ['Thu 10 Dec · 20:00', 'Wire C24, D12 and D14 into P10. Make one grouped fix and one Unknown explainable from the same Jammy evidence. Freeze the holdout and review Phase 1 materials in parallel.'],
+  ['Wed 9 Dec · 20:00', 'Agree one model score contract and one Jammy run manifest. Pin a working application revision and check the VM and database access. Put one real finding on the triage screen and call both Hams interfaces locally.'],
+  ['Thu 10 Dec · 20:00', 'Wire C24, D12 and D14 into P10. Make one grouped fix and one Unknown explainable from the same Jammy evidence. Wire category and impact tags and cited chat into the app through A10. Freeze the holdout and review Phase 1 materials in parallel.'],
   ['Fri 11 Dec · 20:00', 'Rehearse the complete C16 walkthrough on one demo workstation and save the build, manifest and run notes. Freeze the course model and threshold before scoring the holdout.'],
   [sprintTwo.deadline, 'Have a second operator start the pinned build and repeat the walkthrough. Present the measured CET433 results and individual contributions. Attempt the stretch and bonus after the core walkthrough passes.']
 ];
 
 function sprintTwoOwnerTasks(owner) {
   return sprintTwoTasks.filter(task => task.owner === owner);
+}
+
+function sprintTwoCourseworkCards(owner, selected) {
+  const course = sprintTwoOwnerTasks(owner).filter(task => task.track === 'coursework');
+  return course.length ? '<div class="section-head"><h2>CET433 coursework</h2></div>' + course.map(task => sprintTwoTaskCard(task, task === selected)).join('') : '';
 }
 
 function sprintTwoPlan(sub = '') {
@@ -290,7 +299,7 @@ function sprintTwoPlan(sub = '') {
   const checkpoints = table(['Checkpoint (Cairo)', 'Review'], sprintTwoCheckpoints);
   if (profile) {
     return head + sprintTwoResponsibility(owner) + `<div class="section-head"><h2>Owned work</h2></div>
-      ${sprintTwoOwnerTasks(owner).map(task => sprintTwoTaskCard(task, task === selected)).join('')}
+      ${sprintTwoOwnerTasks(owner).filter(task => !task.track).map(task => sprintTwoTaskCard(task, task === selected)).join('') + sprintTwoCourseworkCards(owner, selected)}
       <details class="decision"><summary><h3>Team handoffs and checkpoints</h3></summary><div class="body"><p>${esc(profile.team)}</p>${checkpoints}</div></details>`;
   }
   const laneCards = people.map(([name, lane]) => {
@@ -304,11 +313,12 @@ function sprintTwoPlan(sub = '') {
   return head + `<article class="card week-goal"><h2>What the team will show</h2>
     <p>Fresh approved Jammy inventory → evidence-backed verdicts → ranked and grouped patch shortlist → advisory-change replay and grounded evidence explanation.</p>
     <p><b>Starting point</b> · Reuse the recorded D12 Jammy run, ERA triage and D13 review work. Confirm the usable integration revision at kickoff and capture fresh VM evidence for Sprint 02.</p>
+    <p><b>MVP first.</b> Each core owner hands over code, runnable data or an integrated screen and proves it with a smoke check. Run the required CET433 comparisons in parallel. Larger benchmarks, experiments and reports stay in the follow-up backlog.</p>
     <p><a class="button teal" href="${sprintWorkRoute('', 'both', sprintTwo.id)}">Open Sprint 02 in Execution</a> <a class="button soft" href="#sprint">Sprint 01</a> <a class="button soft" href="#delivery/week">Sprint 00</a></p></article>
     ${sprintTwoProductDemo()}
     <div class="section-head"><h2>Team work packages</h2></div><p class="tagline">Points estimate relative effort. CET433 marks follow its rubric.</p><div class="week-owner-grid">${laneCards}</div>` +
     sprintTwoBacklogSummary() + sprintTwoCourseSummary() + `<div class="section-head"><h2>Meeting minutes</h2></div>
-    <p>NM-01 records Mahrous’s D12 package grouping work. NM-02 records Omar’s A19 extraction comparison. NM-03 records Shams’s C24 automated runtime.</p>
+    <p>NM-01 records Mahrous’s D12 package grouping work. NM-02 records Omar’s A19 extraction comparison as a follow-up after MVP. NM-03 records Shams’s C24 automated runtime.</p>
     ${sprintTwoLinks(['D12', 'A19', 'C24'])}
     <div class="section-head"><h2>Checkpoints</h2><a href="sprint-template.md">ERA sprint template</a></div>${checkpoints}
     <article class="card"><h2>Sprint acceptance</h2>${list(sprintTwoAcceptance)}</article>`;
@@ -321,18 +331,18 @@ function sprintTwoProductDemo() {
       ['Load an approved Jammy inventory', 'A real inventory import or authorized run with its timestamp, digest and revision', 'C24 · Shams, P10 · Omar'],
       ['Open the top priorities and review the source', 'One Affected finding, one Unknown, and a release-specific package action with linked evidence. Baseline and evaluated model are identified when both are available.', 'D12 · Mahrous, D14 · Amr, P10 · Omar'],
       ['Replay the saved advisory change', 'The saved rsync example shows a before/after result, the evidence revision and one unrelated finding that stays stable', 'D13 and C16 · Mahrous'],
-      ['Ask why a finding is ranked or what evidence is missing', 'A grounded answer or evidence request for a finding in the same demo manifest, with its citation or reason for abstaining', 'A11 and A13 · Hams']
+      ['Open a finding and ask the chatbot a question', 'The finding shows classifier category and impact tags. The chatbot cites a retrieved source or reports which evidence is missing.', 'A04, A09 and A11 · Hams; A10 · Omar']
     ])}
-    <p>Use the deterministic D12 queue if evaluated A18 scores are unavailable and label the comparison as pending. If assistant integration is unavailable, show the reproducible standalone run for the same finding IDs. Keep a labelled evidence replay available if the VM is unavailable. Record any live check still pending.</p>
-    <p><b>Hand over a runnable build.</b> Save the revision, local start steps, sanitized input, replay trace and a short walkthrough. Mahrous records C16 acceptance, Omar owns the integrated screen and a second operator repeats the workflow. A19 runs as an independent experiment.</p>
-    ${sprintTwoLinks(['C16', 'P10', 'C24', 'D12', 'D13', 'D14', 'A11', 'A13'])}</article>`;
+    <p>Use the deterministic D12 queue if evaluated A18 scores are unavailable and label the comparison as pending. Show a standalone AI feature as a progress checkpoint if needed and record its UI integration as pending. Keep a labelled evidence replay available if the VM is unavailable. Record any live check still pending.</p>
+    <p><b>Hand over a runnable build.</b> Save the revision, local start steps, sanitized input, replay trace and a short walkthrough. Mahrous records C16 acceptance, Omar owns the integrated screen and a second operator repeats the workflow. The operator verifies the classifier tags and chatbot on the same finding.</p>
+    ${sprintTwoLinks(['C16', 'P10', 'C24', 'D12', 'D13', 'D14', 'A04', 'A09', 'A11', 'A10'])}</article>`;
 }
 
 const sprintTwoAcceptance = [
   'Show when the approved Jammy VM was collected. Replay the retained rsync case separately and identify the evidence revision, verdict change and unrelated finding.',
   'Upload one unseen asset list in ERA and show CVSS-only, model and ERA policy views with source links. Demonstrate an Unknown, the model fallback and the grouped review output.',
-  'Show the three-model comparison, Precision@top 10%, dated EPSS, drift, threshold and SHAP evidence. Explain measured failures or limited coverage.',
-  'Show Hams’s grounded answer and an evidence request. Include runtime evidence, the source manifest, report and what each CET433 member owns for the oral defense.',
+  'Open a finding in P10 and verify the live classifier and chatbot through A10. Show predicted category and impact tags, one cited answer and one missing-evidence response.',
+  'Save the pinned build, runtime evidence, source manifest and smoke-check result for the MVP handoff. Track CET433 results on the coursework path.',
   'Use sanitized evidence and measured outputs. Document live failures and pending dependencies. Label any replay and end the demo at review of the proposed actions.'
 ];
 
@@ -345,8 +355,10 @@ function sprintTwoLinks(ids) {
 function sprintTwoBacklogSummary() {
   const scope = [
     ['Sprint 01 continuation', ['D03', 'D11', 'D12', 'D13', 'D14', 'D15', 'P10']],
-    ['Existing packages with Sprint 02 deliverables', ['C16', 'A11', 'A13']],
-    ['New work in the existing categories', ['D19', 'D20', 'D21', 'A18', 'A19', 'C24']],
+    ['Existing packages with Sprint 02 deliverables', ['C16', 'A04', 'A09', 'A10', 'A11']],
+    ['New work in the existing categories', ['C24']],
+    ['CET433 coursework in parallel', ['D19', 'D20', 'A18']],
+    ['After MVP acceptance', ['A05', 'A08', 'A13', 'A15', 'A19', 'D21']],
     ['Check at kickoff', ['D16', 'A17']]
   ];
   return `<div class="section-head"><h2>Project backlog and Sprint 02 scope</h2></div>
@@ -378,7 +390,7 @@ function sprintTwoResponsibility(owner) {
     sprint: sprintTwo,
     owner,
     profile: sprintTwo.lanes[owner],
-    start: sprintTwoOwnerTasks(owner).slice(0, 2).map(task => ({ id: task.id, title: task.title, href: href(task.id) })),
+    start: sprintTwoOwnerTasks(owner).filter(task => !task.track).slice(0, 2).map(task => ({ id: task.id, title: task.title, href: href(task.id) })),
     questions,
     ownedHref: sprintWorkRoute(owner, 'owned', sprintTwo.id),
     supportHref: sprintWorkRoute(owner, 'support', sprintTwo.id),
@@ -387,11 +399,13 @@ function sprintTwoResponsibility(owner) {
 }
 
 function sprintTwoTaskCard(task, open = false) {
-  const guide = sprintTwoGuides[task.id];
+  const guide = sprintTwoMvpAiGuides[task.id] || sprintTwoGuides[task.id];
   const original = originalExecutionTasks[task.id];
-  const scope = original ? (sprintOneTaskIds.has(task.id) ? 'Sprint 01 continuation' : 'Existing backlog task') : 'New backlog task';
+  const scope = task.deferred ? 'After MVP acceptance' : original ? (sprintOneTaskIds.has(task.id) ? 'Sprint 01 continuation' : 'Existing backlog task') : 'New backlog task';
   const ownerLink = `<a href="#sprint-02/${task.owner}">${task.owner}'s sprint plan</a>`;
-  const projectLinks = original
+  const projectLinks = sprintTwoCurrentAiIds.has(task.id)
+    ? `<a href="handoffs/tasks/${task.id}.reference.json" download>Download the original project reference</a>`
+    : original
     ? `<a href="#work/${task.id}">Full backlog task</a> · <a href="handoffs/tasks/${task.id}.reference.json" download>Download the existing reference</a>`
     : `<a href="#workflow/${task.id}">Project dependencies</a>`;
   const groups = [
