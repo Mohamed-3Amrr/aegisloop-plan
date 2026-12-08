@@ -3,9 +3,9 @@
 const sprintTwo = {
   id: 'sprint-02',
   label: 'Sprint 02',
-  phase: 'Real Data & Working Demo',
-  title: 'Sprint 02 — ERA MVP Integration',
-  goal: 'Run ERA on approved Jammy evidence with a findings screen, a runnable classification model and a local LLM chatbot that cites its sources.',
+  phase: 'Working Prototype',
+  title: 'Sprint 02 - ERA Working Prototype',
+  goal: 'Open ERA in a browser on one demo machine. Turn approved Ubuntu Jammy inventory into ranked findings and traceable recommendations, then classify and discuss a finding with the local assistant.',
   deadline: 'Saturday 12 December 2026, 20:00 Cairo time',
   kinds: {
     course: 'CET433 required',
@@ -16,54 +16,54 @@ const sprintTwo = {
   },
   lanes: {
     Mahrous: {
-      demoContribution: 'Own the final C16 walkthrough. Use D12, D13 and D15 to show why a finding is ranked, what changed after the advisory replay, and what evidence supports the result.',
-      heading: 'Connect lab evidence to a defensible patch queue.',
-      role: 'Own the CET433 evaluation baseline and package graph (D12), the reassessment follow-through (D13), the matching benchmark evidence (D15), and the final Jammy walkthrough (C16).',
-      team: 'Review the data and fixed split with Shams, give Omar the ranking contract and use Amr’s vendor evidence for the grouping decisions.',
-      handoff: 'A frozen evaluation plan, an evidence-linked package graph and the signed-off C16 workflow against one pinned build.',
+      demoContribution: 'Drive the end-to-end check from the browser. Show why a fix ranks where it does and what changed after reassessment.',
+      heading: 'Make the ranked queue and evidence changes visible.',
+      role: 'Own the D12 ranking and package grouping, D13 reassessment, D15 applicability checks and C16 browser acceptance.',
+      team: 'Use Amr’s vendor evidence, Shams’s real assessment run and Omar’s integrated app.',
+      handoff: 'A callable queue and reassessment flow, reviewed applicability checks and one pinned build for the team to run.',
       skills: 'Temporal evaluation, patch grouping, risk policy and reproducibility.',
-      waiting: 'Start with the saved D12 Jammy run and the D13 review branch. Use labelled reference cases to agree the expected graph behavior.',
-      acceptance: 'Show one affected finding in the ranked and grouped view, one explicit Unknown and one explainable D13 update.'
+      waiting: 'Run the saved D12 Jammy data and D13 replay. Give Omar a real response with one grouped fix and one finding revision.',
+      acceptance: 'In ERA, open a grouped action and trace its source. Replay the rsync revision and verify the finding changes while an unrelated finding stays stable.'
     },
     Shams: {
-      demoContribution: 'Make the Jammy run reproducible through C24. The same recorded inputs should let another teammate rerun the assessment and trace the results.',
-      heading: 'Make the dataset and runtime results reproducible.',
-      role: 'Own CET433 data QA, the repeatable assessment runtime and the held-out evaluation and reporting pack.',
-      team: 'Use Amr’s frozen source snapshots. Seal the coursework split with Mahrous and evaluate Omar’s model outputs on the same mature holdout.',
-      handoff: 'A versioned split and provenance audit, repeatable runtime evidence and the final scorecard with limitations.',
+      demoContribution: 'Supply the inventory, findings and runtime status that P10 actually displays.',
+      heading: 'Run Jammy inventory and assessment in one repeatable flow.',
+      role: 'Own C24 as the prototype runtime. Keep D19 and D20 on the CET433 track.',
+      team: 'Get the approved inventory and feed the run output and status into Omar’s upload flow. Review the first real cases with Mahrous and Amr.',
+      handoff: 'One executable runtime command or job, machine-readable findings, and the run ID, timestamp and evidence references the UI needs.',
       skills: 'Data provenance, temporal leakage checks, metrics, drift and runtime testing.',
-      waiting: 'Wire the runtime to the existing offline replay and write the QA checks against a small documented input sample.',
-      acceptance: 'A teammate can repeat the pipeline on the pinned bundle and trace each metric to the split, model and data revision.'
+      waiting: 'Run existing read-only collection or import a sanitized Jammy export. Send Omar one real successful output and one invalid-input response.',
+      acceptance: 'Repeat the run and see its findings in ERA. A failed or stale run has its own browser status and preserves the last successful result.'
     },
     Omar: {
-      demoContribution: 'P10 is the screen the team will use in the demo. Connect the real Jammy findings, priorities and evidence links, and show the baseline if the model scores are pending.',
-      heading: 'Train the rankers and put the results in the product.',
-      role: 'Own the working P10 finding screen and A10 integration for the classifier and chatbot. Build the CET433 ranking model on the coursework track.' ,
-      team: 'Connect the approved Jammy input from Shams, vendor evidence from Amr and the live AI interfaces from Hams. Integrate the product while the coursework runs in parallel.',
-      handoff: 'A runnable demo build with P10 and working A10 integration for both AI features.',
+      demoContribution: 'Own the browser walkthrough from upload to findings, evidence links and grounded chat.',
+      heading: 'Deliver the ERA web app the team can use.',
+      role: 'Own P10 for the findings workflow and A10 for wiring live classification and chat. Keep A18 on the CET433 track.',
+      team: 'Wire the real C24 run, D12 queue, D13 history and D14 evidence. Agree the two AI interfaces with Hams early.',
+      handoff: 'A pinned build, a tested browser URL and startup steps for the demo machine, and the integrated P10 and A10 screens.',
       skills: 'Tabular ML, temporal cross-validation, SHAP, typed API integration and source extraction evaluation.',
-      waiting: 'Agree the request and response shapes with Hams. Connect the first real Jammy finding and test the AI features against it.',
-      acceptance: 'A teammate uploads unseen data and sees comparable rankings, source references and honest fallback states.'
+      waiting: 'Start the current API and UI. Bind a real Jammy finding first, then call each AI interface from the app as it becomes available.',
+      acceptance: 'Open ERA in a fresh browser session, import the input, open a ranked finding and see the live classifier and chatbot. Surface failures in the UI.'
     },
     Hams: {
-      demoContribution: 'Ship two working components for the same P10 finding: a classifier that returns category and impact, and a local chatbot that cites retrieved evidence.',
-      heading: 'Ship classification and the local LLM chatbot.',
-      role: 'Own A04 classifier inference, the A09 local LLM chatbot and the A11 missing-evidence behavior inside the chatbot.',
-      team: 'Share the two runnable interfaces with Omar early. Use Amr’s advisory evidence and a finding from the same planned C16 walkthrough.',
-      handoff: 'Two runnable components with sample requests and responses, startup steps and passing MVP smoke checks.',
+      demoContribution: 'Show both AI features in the real ERA app on the same finding.',
+      heading: 'Ship classification and grounded chat on a real finding.',
+      role: 'Own A04 classification inference, A09 local LLM and retrieval, and A11 evidence validation and abstention.',
+      team: 'Hand Omar runnable interfaces and real responses early. Use Amr’s Jammy source excerpts and one finding from the C16 walkthrough.',
+      handoff: 'Runnable inference and chat components with startup steps, request and response samples and smoke checks.',
       skills: 'Grounded retrieval, citation validation, human evaluation and local model latency.',
-      waiting: 'Run the available classifier on one description and one available local LLM on the chosen finding. Reuse existing design and baseline work.',
-      acceptance: 'Omar calls both components from the app. Show category and impact tags, a cited chatbot answer and an explicit missing-evidence response.'
+      waiting: 'Run the existing classifier on one advisory description and use one available local model with the chosen source excerpt.',
+      acceptance: 'ERA shows type and impact from inference. The chatbot answers one grounded question with a source and asks for a specific field when evidence is missing.'
     },
     Amr: {
-      demoContribution: 'Give the team the versioned source records and the Ubuntu advisory that supports the fix shown in the demo. The finding must link back to the exact evidence.',
-      heading: 'Supply real vulnerability data and verified fix evidence.',
-      role: 'Own reproducible snapshots of public vulnerability data and the vendor-backed Ubuntu fix evidence used in the demo.',
-      team: 'Supply the frozen source bundle to Shams and the release-specific fix records to Mahrous, Hams and Omar.',
-      handoff: 'Versioned public source snapshots and a reviewable fixed-version catalog with explicit gaps.',
+      demoContribution: 'Make the evidence behind a real browser finding and its proposed fix inspectable.',
+      heading: 'Load real advisory records and vendor fix evidence into the app.',
+      role: 'Own the D03 source import, D14 Jammy fix records and D11 dated KEV and EPSS enrichment.',
+      team: 'Give Shams importable records, Mahrous release-specific fix facts, and Hams and Omar exact evidence passages and links.',
+      handoff: 'An importable Jammy source bundle with canonical IDs, fixed versions, dated signals where available and explicit evidence gaps.',
       skills: 'Source revisions, temporal provenance, Ubuntu fix evidence and reproducible ingestion.',
-      waiting: 'Start from existing D03/D05/D11/D14 inputs and confirm the permitted source terms and recoverable historical fields.',
-      acceptance: 'A teammate can reproduce the import and trace an accepted fix and a withheld fix to source evidence.'
+      waiting: 'Pick the first findings from the saved approved Jammy input and run the existing import with a small public advisory subset.',
+      acceptance: 'Open a finding in ERA and resolve its claim to the precise source. Show one eligible grouped fix and one withheld fix with its evidence gap.'
     }
   }
 };
@@ -73,15 +73,15 @@ const sprintTwoPackages = [
   {
     id: 'D12', meetingNote: 'NM-01', owner: 'Mahrous', stream: 'data', kind: 'course', weight: 6, stretchWeight: 2,
     support: ['Shams', 'Omar', 'Amr'], workTypes: ['Build', 'Research', 'Testing'], depends: ['D09'],
-    title: 'Ship deterministic patch ranking and a reusable CVSS baseline',
-    goal: 'Return a runnable patch priority shortlist and grouped package actions that P10 can display. Reuse the ranking output for the CET433 baseline.',
+    title: 'Ship the ranked queue and package grouping in ERA',
+    goal: 'Return ranked Jammy findings and grouped package actions for P10 from the same assessed run.',
     inputs: ['CET433 Project 3 (pp. 1–2, 5 and 11), the existing D12 policy and a source-availability review with Amr and Shams.'],
     research: 'What does an observed KEV entry mean, and which errors cost the analyst time or leave high-risk work unseen?',
-    build: ['Write the one-page proposal for an enterprise vulnerability-management team. Define the customer, patch backlog, Precision@top 10% and the business cost assumptions before training.', 'Freeze a prediction horizon and label cutoff with Shams after checking sample size. Document KEV as observed exploitation and how unlabeled CVEs and immature cohorts are handled.', 'Implement CVSS-only scores, deterministic ties and the shared top-budget metric for CVSS, model and EPSS score files. Publish a small known-answer example. Record the ERA D12 policy order separately for the real-asset demo.'],
-    deliverables: ['Callable deterministic ranking with a known-answer check', 'Package graph and grouped action JSON with D14 fix evidence, loaded by P10', 'Versioned CVSS baseline and comparison contract for CET433'],
-    verify: ['Omar can consume the feature/output contract. Shams can run the same evaluator for each scorer and reproduce the known-answer output. Select the operational threshold using training or validation only.'],
+    build: ['Run the existing ranking path on the saved Jammy assessment. Return finding IDs, verdicts, scores, rank reasons and evidence references through the shared API contract.', 'Group eligible actions by Ubuntu release, source package and verified fix. Preserve every member finding. Keep Unknown and conflicting or incomplete fixes visible as review items.', 'Connect a response to P10 and verify ordering and grouping with Omar. Reuse the callable CVSS-only score for CET433 comparison.'],
+    deliverables: ['Callable D12 ranking and grouped action output loaded by P10', 'Deterministic CVSS baseline and one repeatable ranking and grouping smoke check'],
+    verify: ['In ERA, the same input returns the same queue and ties. Open one grouped action and its source-backed findings. An Unknown remains visible and carries no package action.'],
     stretch: 'Run the PDF stretch on the same eligible findings. Apply a versioned asset-criticality rule to frozen CVE scores, show why ranks moved, and preserve the existing applicability gates. Use a real Jammy row and a clearly labelled second asset profile.',
-    handoff: 'Shams uses the protocol to freeze the split. Omar uses the same contract and comparison rule for model training.'
+    handoff: 'Send Omar a real ranked response with a grouped action and evidence links. Share the CVSS baseline contract with Shams for CET433.'
   },
   {
     id: 'D19', track: 'coursework', owner: 'Shams', stream: 'data', kind: 'course', weight: 3,
@@ -122,86 +122,86 @@ const sprintTwoPackages = [
   {
     id: 'P10', owner: 'Omar', stream: 'platform', kind: 'course', weight: 3,
     support: ['Mahrous', 'Shams'], workTypes: ['Build', 'Integration'], depends: ['D12', 'D13', 'D14', 'C24'],
-    title: 'Ship asset upload and a working comparison view',
-    goal: 'Let an analyst upload an approved asset export, inspect the ranked patch shortlist and compare the baseline with the evaluated model.',
+    title: 'Ship the browser workflow for real Jammy findings',
+    goal: 'Let an analyst import an approved inventory and inspect real findings, ranked actions and evidence in ERA.',
     inputs: ['Existing ERA triage and applicability outputs, the versioned scoring contract and a regrouped patch shortlist from Mahrous.'],
     research: 'What does the analyst need on screen to understand a changed rank, a missing score or a blocked fix?',
-    build: ['Accept a sanitized asset CSV or JSON sample and validate its format and scope. Reuse the existing applicability and priority APIs; consume a stable score/graph interface while components are in development.', 'Show CVSS-only and model ranks, the separate ERA policy queue, evidence and release-specific fix references, and explicit Unknown, missing-score and unavailable-model states.', 'Integrate D12, D14 and C24 in the analyst screen first. Test the deterministic D12 path while A18 is training. Open the D13 revision trace from the selected finding and add a matching grounded answer when its contract is ready.'],
-    deliverables: ['Asset-upload API and one runnable triage screen using real Jammy evidence', 'Sanitized unseen upload sample and screenshot or short recording', 'Baseline, model and fallback acceptance evidence', 'Pinned build, local start steps and a tested finding-to-evidence link'],
-    verify: ['Use unseen input, valid and invalid uploads, an Unknown, and a missing model score. Confirm context labels, evidence links and unchanged deterministic fallback.'],
-    handoff: 'Provide the working screen and replay instructions for team demo and course defense.'
+    build: ['Reuse the existing UI and API. Connect upload or approved runtime input to C24. Render real run status and the resulting findings.', 'Show verdict, priority reason, grouped action and the exact vendor source. Wire the D13 before and after history for the saved replay.', 'Make invalid uploads, Unknown findings and unavailable services visible. Use the D12 deterministic queue. Enable the CET433 model comparison when A18 scores are available.'],
+    deliverables: ['Runnable upload-to-findings UI backed by the ERA API', 'Real ranked actions, vendor evidence and reassessment history in the findings view', 'Tested browser URL, pinned revision and startup steps'],
+    verify: ['Import a valid and an invalid input. Refresh and reopen a real finding and its evidence. Check that missing model scores leave the deterministic queue working.'],
+    handoff: 'Send C16 the integrated build and the exact steps for taking a real Jammy input to the finding used by A10.'
   },
   {
     id: 'D13', owner: 'Mahrous', stream: 'data', kind: 'era', weight: 2,
     support: ['Omar', 'Shams', 'Amr'], workTypes: ['Integration', 'Testing'], depends: ['D03', 'D09', 'D12', 'P07'],
-    title: 'Close the revision-triggered reassessment handoff',
-    goal: 'Show that an evidence revision updates the relevant finding and leaves unrelated findings stable.',
+    title: 'Expose a real evidence reassessment in ERA',
+    goal: 'Show a persisted finding update and the supporting evidence revision in the browser.',
     inputs: ['Pinned D13 review branch and SQLite replay evidence, saved D12 Jammy rsync case, D03 update event and the P07 job boundary.'],
     research: 'Which event and finding revisions prove that reassessment ran once and that the earlier explanation is stale?',
-    build: ['Record the branch, commit, migration and environment used. Run the approved saved replay and capture the before/after verdict, priority, evidence revision and unaffected comparison finding.', 'Repeat the same event and check idempotency. Check the PostgreSQL path in an authorized test environment when available and record its status separately from SQLite.'],
-    deliverables: ['Revision replay trace with an unaffected finding and duplicate-event check', 'Environment and migration record with separate SQLite and PostgreSQL outcomes'],
-    verify: ['Stable replay IDs show which records changed and which stayed stable. Record PostgreSQL as pending if the authorized environment is unavailable.'],
-    handoff: 'Give Omar the environment and job handoff, and use the verified replay trace in C16.'
+    build: ['Run the existing D13 review path against the demo build and its configured supported database. Record the commit and migration.', 'Replay the saved Jammy rsync advisory change. Confirm the API returns before and after verdicts, evidence revision, updated priority and one unrelated finding.', 'Repeat the event to verify deduplication, then check history after a restart. Give Omar the finding ID and response for the P10 history view.'],
+    deliverables: ['Callable D13 replay connected to the findings history view', 'Before and after results, duplicate-event check and test record for the demo database'],
+    verify: ['In ERA, open the saved replay result and follow the source revision. Verify the unrelated finding stays stable and the history still loads after restart.'],
+    handoff: 'Give Omar the real finding ID and history response. Use the integrated path for C16.'
   },
   {
     id: 'D15', owner: 'Mahrous', stream: 'data', kind: 'era', weight: 2,
     support: ['Amr', 'Shams'], workTypes: ['Research', 'Testing'], depends: ['D05', 'D09'],
-    title: 'Close the matching benchmark evidence for the demo',
-    goal: 'Show an independent check of the applicability decisions used for Jammy triage.',
+    title: 'Verify the applicability cases used by the prototype',
+    goal: 'Run a narrow acceptance check on the matcher that supplies the browser verdicts.',
     inputs: ['D15 vendor evidence review and existing gold set, the D05/D09 applicability boundary and the pinned evaluation revision.'],
     research: 'Which verdict or reason-code errors would change whether a real finding reaches the analyst queue?',
-    build: ['Freeze a reviewed subset covering Affected, Not Affected and Unknown. Preserve authoritative evidence and have a reviewer check disputed labels without relying on model output.', 'Replay supported cases against the pinned matcher. Count results by verdict, document mismatches and list cases awaiting evidence or review.'],
-    deliverables: ['Pinned benchmark subset and label-evidence notes', 'Verdict-level results and mismatch review linked from the C16 demo'],
-    verify: ['A teammate can trace each reviewed label back to its source and reproduce the reported counts. Separate expected labels, observed outcomes and pending checks.'],
-    handoff: 'Give C16 the cases and results supporting its applicability claims.'
+    build: ['Have Amr or Shams review one Affected, one Not Affected and one Unknown case independently of the matcher output. Map each expected verdict and evidence reference to an importable input.', 'Run the cases through the pinned matcher and check the actual UI findings and action eligibility. Correct or flag any mismatch in the demo path.'],
+    deliverables: ['Executable smoke input and expected source-backed verdicts for the demo build', 'Observed verdicts and action eligibility from the same application run'],
+    verify: ['Replay the three cases. Affected and eligible evidence reaches the queue, Not Affected carries no action, and Unknown carries a concrete evidence gap.'],
+    handoff: 'Give C16 the runnable inputs and observed results. Raise any case that changes the triage decision before release.'
   },
   {
     id: 'C16', owner: 'Mahrous', stream: 'cyber', kind: 'era', weight: 2,
     support: ['Shams', 'Amr', 'Omar'], workTypes: ['Integration', 'Testing'], depends: ['D12', 'D13', 'D14', 'D15', 'C24', 'P10', 'A10'],
-    title: 'Prove the live Jammy evidence-to-priority flow',
-    goal: 'Run ERA on an approved Ubuntu VM and show a change that reaches the analyst’s shortlist.',
+    title: 'Release and verify the ERA Working Prototype',
+    goal: 'Make one browser walkthrough runnable by another teammate using approved Jammy evidence.',
     inputs: ['The saved D12 Jammy run, the D13 review branch, Shams’s scoped runtime and Amr’s reviewed fix evidence.'],
     research: 'Which evidence revision changed the priority or verdict and which findings were unaffected by the update?',
-    build: ['Verify D12 and D13 entry points and pin the usable revision. Review any open D03, D12 and D15 handoffs at kickoff and record which checks depend on them. Capture fresh read-only VM inventory with Shams and preserve a sanitized export, timestamp and digest.', 'Run asset assessment through verdicts, the ranked and grouped queue and evidence links. Replay the saved rsync advisory-change case as a labelled replay and show the resulting before/after state and one unrelated finding.', 'Run the UI against the same delivered evidence bundle. While integration is pending, prove each completed stage from the saved bundle and write down the outstanding live check. Record the VM run and replay separately and show one Unknown with a targeted evidence request.'],
-    deliverables: ['Sanitized Jammy input and run manifest', 'Ranked findings and before/after reassessment trace', 'Pinned build and local start steps, short demo and acceptance checklist'],
-    verify: ['A second operator starts the pinned build on the demo workstation and completes the P10 walkthrough against the same Jammy evidence manifest. They identify one traceable rank or verdict change and distinguish fresh VM evidence from the saved advisory replay. Record any unavailable live lab check.'],
-    handoff: 'Share the evidence bundle and walkthrough with the five-person team and link the approved subset from the course demo.'
+    build: ['Pin the integrated API and UI revision. Start it with the demo database and local AI service. Test the exact browser URL on the demonstration workstation.', 'Import a sanitized approved Jammy inventory and show the findings, ranked groups and vendor evidence. Open the saved rsync advisory replay as a labelled event and verify the before and after history.', 'On one finding, run the classifier and ask a grounded question in the chatbot. Check one unsupported question, then restart and repeat the walkthrough with another teammate driving.'],
+    deliverables: ['Pinned working build, browser URL and tested local startup steps', 'Approved Jammy input and source manifest with the saved replay identified', 'Observed pass or pending result for every browser acceptance step'],
+    verify: ['A teammate opens the actual ERA app, drives the workflow and inspects the same evidence chain. An unavailable component or a standalone check counts as pending integration.'],
+    handoff: 'Share the tested URL, inputs and startup steps with the five-person team.'
   },
   {
     id: 'D03', owner: 'Amr', stream: 'data', kind: 'era', weight: 3,
     support: ['Shams', 'Omar'], workTypes: ['Build', 'Testing'], depends: ['D02'],
-    title: 'Freeze and hand over real vulnerability source snapshots',
-    goal: 'Supply a repeatable source bundle for the course models and the ERA triage demo.',
+    title: 'Import the advisory records used by the real Jammy run',
+    goal: 'Load source-backed advisory records ERA can match and display in the prototype.',
     inputs: ['Existing NVD/CVE collection, CISA KEV and dated FIRST EPSS source handling.'],
     research: 'Which source revisions can be rebuilt reliably and which historical fields have trustworthy availability timestamps?',
-    build: ['Reuse existing ingestion to capture and pin the NVD CVE baseline and changes for the shared window. Attach the versioned D11 KEV and EPSS exports to the manifest. Record retrieval dates, usage terms, hashes and redistribution status.', 'Export canonical CVE IDs, source timestamps and source-specific missing states. Record duplicate IDs, late revisions, unavailable historical fields and the exact source cutoff. Include advisory links for the selected Ubuntu demo findings.', 'Hand over a small real starter batch early for development and a frozen bundle for results. Record parity on a repeat import.'],
-    deliverables: ['Versioned source manifest and hashes', 'Real source snapshots or reproducible download references', 'Join coverage, freshness and re-import evidence'],
-    verify: ['Shams can reproduce the bundle and trace a CVE, a KEV observation and an EPSS value to the specific snapshots. Missing scores and unavailable history stay explicit.'],
-    handoff: 'Give Shams the data and provenance. Give Omar a fixed, permission-reviewed advisory sample for the ingestion comparison.'
+    build: ['Select a small real Jammy advisory subset from the approved inventory. Reuse ingestion to import canonical records with source IDs, captured revisions and vendor links.', 'Export the machine-readable demo records and their source manifest. Repeat the import and verify record IDs and evidence links.', 'Share the frozen source snapshots separately for CET433 data work.'],
+    deliverables: ['Importable Jammy advisory data and an executable import or replay command', 'Provenance manifest and a real finding tied to an imported record'],
+    verify: ['Re-import the bundle and open the matching finding in ERA. Trace its record ID and revision to the pinned source.'],
+    handoff: 'Give Shams and Omar the importable starter batch and manifest, and share the larger source snapshots for course datasets.'
   },
   {
-    id: 'D11', owner: 'Amr', stream: 'data', kind: 'era', weight: 2,
+    id: 'D11', track: 'enrichment', owner: 'Amr', stream: 'data', kind: 'era', weight: 2,
     support: ['Shams', 'Mahrous'], workTypes: ['Build', 'Testing'], depends: ['D02'],
-    title: 'Pin dated KEV and EPSS signals for CET433 and ERA',
-    goal: 'Provide distinct observations and prediction signals at documented dates.',
+    title: 'Feed dated KEV and EPSS signals into the shared data bundle',
+    goal: 'Supply dated signals and explicit missing values to the same finding or scoring contract.',
     inputs: ['The existing D11 source adapters and the course observation window.'],
     research: 'Which KEV observation dates and archived EPSS snapshots can be traced to published source versions?',
-    build: ['Export dated KEV observations and historical EPSS snapshots where available. Pin provenance, coverage and record IDs. Document unavailable snapshots and missing values.'],
-    deliverables: ['Dated KEV and EPSS exports', 'Source versions and missing-coverage summary'],
-    verify: ['Trace one KEV observation and one EPSS score back to the preserved source revision. D19 uses the observation window and D20 uses the dated EPSS benchmark.'],
-    handoff: 'Amr attaches this output to the D03 bundle for Shams.'
+    build: ['Reuse D11 source adapters for dated KEV observations and EPSS scores. Join by canonical CVE ID and record the source revision and date.', 'Pass one available dated result and one missing result through the consuming contract. Keep a missing signal explicit and let the D12 queue continue.'],
+    deliverables: ['Runnable D11 export, machine-readable signal rows and source versions'],
+    verify: ['A consumer traces one populated result to its source. A missing result stays missing and ranking still runs.'],
+    handoff: 'Attach the rows to Amr’s shared bundle for Shams and Mahrous. Wire to P10 where its current contract supports them.'
   },
   {
     id: 'D14', owner: 'Amr', stream: 'data', kind: 'era', weight: 3,
     support: ['Mahrous', 'Hams'], workTypes: ['Build', 'Testing'], depends: ['D05'],
-    title: 'Prove the vendor fix evidence used in the demo',
-    goal: 'Show which Ubuntu package updates are supported by vendor evidence and where the evidence is incomplete.',
+    title: 'Wire the verified Jammy fix and evidence gap into ERA',
+    goal: 'Make the fix behind a real grouped action traceable to the exact Ubuntu advisory.',
     inputs: ['Ubuntu advisories and fixed versions, approved Jammy package evidence and the existing D05 and D14 formats.'],
     research: 'When do several findings share one verified fix and when do release or version differences require separate actions?',
-    build: ['Select a small set from the real Jammy findings. Preserve vendor advisory ID and revision, Ubuntu release, source package and fixed version.', 'Record one shared fix and one unresolved or incompatible candidate. Describe the missing field or reason the action is withheld.', 'Review version comparisons with Mahrous and give Hams precise source excerpts for the grounded answers.'],
-    deliverables: ['Versioned Jammy fix records', 'Cited shared and withheld cases', 'Review notes for graph and assistant consumers'],
-    verify: ['Confirm that every fix claim resolves to an authoritative revision and that withheld or incompatible cases do not enter the eligible action queue.'],
-    handoff: 'Mahrous uses the records for the grouping graph and Hams uses the cited snippets for answer validation.'
+    build: ['Produce normalized Jammy fix records with source package, release, fixed version, advisory identifier and evidence reference.', 'Use the records in D12 grouping and in the P10 evidence view. Include one compatible fix and one withheld case with an explicit gap.', 'Pass the same reviewed excerpt and revision to Hams for the grounded chatbot example.'],
+    deliverables: ['Machine-readable fix records consumed by D12 and P10', 'One traceable eligible fix and one withheld case with a source or explicit missing field'],
+    verify: ['Open the eligible action and its precise source from ERA. Check that the withheld case remains visible and has no eligible action.'],
+    handoff: 'Give Mahrous the fix records, Omar the evidence links and Hams the reviewed passages.'
   },
   {
     id: 'A11', owner: 'Hams', stream: 'ai', kind: 'era', weight: 2,
@@ -242,14 +242,14 @@ const sprintTwoPackages = [
   {
     id: 'C24', meetingNote: 'NM-03', owner: 'Shams', stream: 'cyber', kind: 'meeting', weight: 3,
     support: ['Mahrous', 'Omar'], workTypes: ['Build', 'Integration'], depends: ['C05', 'P07'],
-    title: 'Automate the approved inventory-to-assessment runtime',
-    goal: 'Provide one repeatable run that takes a scoped inventory input to a timestamped assessment report.',
+    title: 'Run approved Jammy inventory through the assessment pipeline',
+    goal: 'Produce real assessment findings and runtime states the ERA app can display.',
     inputs: ['The approved Jammy VM or its labelled replay bundle, C05 inventory, the existing job ledger interface and known advisory revisions.'],
     research: 'Which runtime states should the analyst see when collection is stale, an input is missing or a job is interrupted?',
-    build: ['Wrap existing inventory validation, assessment and output export behind one explicit run command or job entry point. Record run ID, input hashes, revisions, duration and status.', 'Demonstrate one successful read-only VM run and one failed or interrupted input with a recorded reason. Replay safely without duplicating results.', 'Reuse the current job ledger where available. Use an explicit local replay mode if a platform dependency is pending.'],
-    deliverables: ['Runtime entry point and reproduction guide', 'Run manifest with stage durations', 'Successful run and failure/replay evidence'],
-    verify: ['One teammate reproduces the same assessment from the same bundle. A stale or partial input never appears as a fresh completed run.'],
-    handoff: 'Mahrous uses the runtime for the scheduled demo and Omar consumes its status shape in the UI.'
+    build: ['Wrap the existing read-only inventory or sanitized import, validation and assessment under one command or job. Keep a stable run ID, evidence revision, input digest and status.', 'Return machine-readable findings and status to P10. Include one completed run and one failed or stale input.', 'Replay the same input and verify stable result identities and clear timestamps.'],
+    deliverables: ['Executable C24 entry point feeding P10', 'Real approved Jammy findings, run manifest and invalid-input response'],
+    verify: ['Repeat the run on the same evidence and open its findings in ERA. The invalid input yields a visible failure while preserving the last completed run.'],
+    handoff: 'Send Omar the runnable entry point and real outputs. Send Mahrous the sanitized input and captured run identity for C16.'
   },
   {
     id: 'D21', deferred: true, owner: 'Shams', stream: 'data', kind: 'bonus', weight: 2,
@@ -270,19 +270,22 @@ const sprintTwoById = Object.fromEntries(sprintTwoTasks.map(task => [task.id, ta
 const sprintTwoDeferredById = Object.fromEntries(sprintTwoPackages.filter(task => task.deferred).map(task => [task.id, task]));
 const sprintTwoCurrentAiIds = new Set(['A04', 'A09', 'A10', 'A11']);
 const sprintTwoCheckpoints = [
-  ['Wed 9 Dec · 20:00', 'Agree one model score contract and one Jammy run manifest. Pin a working application revision and check the VM and database access. Put one real finding on the triage screen and call both Hams interfaces locally.'],
-  ['Thu 10 Dec · 20:00', 'Wire C24, D12 and D14 into P10. Make one grouped fix and one Unknown explainable from the same Jammy evidence. Wire category and impact tags and cited chat into the app through A10. Freeze the holdout and review Phase 1 materials in parallel.'],
-  ['Fri 11 Dec · 20:00', 'Rehearse the complete C16 walkthrough on one demo workstation and save the build, manifest and run notes. Freeze the course model and threshold before scoring the holdout.'],
-  [sprintTwo.deadline, 'Have a second operator start the pinned build and repeat the walkthrough. Present the measured CET433 results and individual contributions. Attempt the stretch and bonus after the core walkthrough passes.']
+  ['Wed 9 Dec, 20:00', 'Agree the Jammy run and response shapes. Show one imported finding in ERA and call both AI interfaces locally.'],
+  ['Thu 10 Dec, 20:00', 'Connect ranked actions, evidence links, type and impact, and grounded chat in the same build. Show the runtime failure state.'],
+  ['Fri 11 Dec, 20:00', 'Run the complete walkthrough including the rsync replay and restart. Fix issues that stop a teammate completing the flow.'],
+  [sprintTwo.deadline, 'A second teammate drives the browser walkthrough. Share the tested URL and pinned build with pass or pending status for each step.']
 ];
 
 function sprintTwoOwnerTasks(owner) {
   return sprintTwoTasks.filter(task => task.owner === owner);
 }
 
-function sprintTwoCourseworkCards(owner, selected) {
-  const course = sprintTwoOwnerTasks(owner).filter(task => task.track === 'coursework');
-  return course.length ? '<div class="section-head"><h2>CET433 coursework</h2></div>' + course.map(task => sprintTwoTaskCard(task, task === selected)).join('') : '';
+function sprintTwoParallelCards(owner, selected) {
+  const parallel = sprintTwoOwnerTasks(owner).filter(task => task.track);
+  return [['enrichment', 'Parallel data enrichment'], ['coursework', 'CET433 coursework']].map(([track, title]) => {
+    const rows = parallel.filter(task => task.track === track);
+    return rows.length ? '<div class="section-head"><h2>' + title + '</h2></div>' + rows.map(task => sprintTwoTaskCard(task, task === selected)).join('') : '';
+  }).join('');
 }
 
 function sprintTwoPlan(sub = '') {
@@ -299,51 +302,48 @@ function sprintTwoPlan(sub = '') {
   const checkpoints = table(['Checkpoint (Cairo)', 'Review'], sprintTwoCheckpoints);
   if (profile) {
     return head + sprintTwoResponsibility(owner) + `<div class="section-head"><h2>Owned work</h2></div>
-      ${sprintTwoOwnerTasks(owner).filter(task => !task.track).map(task => sprintTwoTaskCard(task, task === selected)).join('') + sprintTwoCourseworkCards(owner, selected)}
+      ${sprintTwoOwnerTasks(owner).filter(task => !task.track).map(task => sprintTwoTaskCard(task, task === selected)).join('') + sprintTwoParallelCards(owner, selected)}
       <details class="decision"><summary><h3>Team handoffs and checkpoints</h3></summary><div class="body"><p>${esc(profile.team)}</p>${checkpoints}</div></details>`;
   }
   const laneCards = people.map(([name, lane]) => {
     const rows = sprintTwoOwnerTasks(name);
-    const core = rows.filter(task => !sprintTwoOptional(task)).reduce((sum, task) => sum + task.weight, 0);
-    const optional = rows.reduce((sum, task) => sum + (sprintTwoOptional(task) ? task.weight : 0) + (task.stretchWeight || 0), 0);
     return `<article class="card week-owner"><h3>${name}</h3><p>${esc(lane.handoff)}</p>
-      <span class="schedule-tag first">${core} core pts${optional ? ' · +' + optional + ' optional pts' : ''}</span>
       ${sprintTwoLinks(rows.map(task => task.id))}<p><a href="#sprint-02/${name}">Open ${name}’s sprint plan →</a></p></article>`;
   }).join('');
-  return head + `<article class="card week-goal"><h2>What the team will show</h2>
-    <p>Fresh approved Jammy inventory → evidence-backed verdicts → ranked and grouped patch shortlist → advisory-change replay and grounded evidence explanation.</p>
-    <p><b>Starting point</b> · Reuse the recorded D12 Jammy run, ERA triage and D13 review work. Confirm the usable integration revision at kickoff and capture fresh VM evidence for Sprint 02.</p>
-    <p><b>MVP first.</b> Each core owner hands over code, runnable data or an integrated screen and proves it with a smoke check. Run the required CET433 comparisons in parallel. Larger benchmarks, experiments and reports stay in the follow-up backlog.</p>
+  return head + `<article class="card week-goal"><h2>What the team will ship</h2>
+    <p>One ERA web app workflow on approved Jammy evidence. Import an inventory, inspect ranked findings and open the vendor evidence. Replay a saved advisory change, then classify and discuss the selected finding in the app.</p>
+    <p><b>Starting point.</b> Reuse the saved D12 Jammy run, the D13 review path and the existing findings UI. Pin one integration revision and replace demo responses with actual inference and retrieval.</p>
+    <p><b>Completion rule.</b> Every prototype package delivers executable code, data the app loads, or a working feature that can be shown through the walkthrough. Run CET433 coursework in parallel. Defer standalone experiments and larger reports.</p>
     <p><a class="button teal" href="${sprintWorkRoute('', 'both', sprintTwo.id)}">Open Sprint 02 in Execution</a> <a class="button soft" href="#sprint">Sprint 01</a> <a class="button soft" href="#delivery/week">Sprint 00</a></p></article>
     ${sprintTwoProductDemo()}
-    <div class="section-head"><h2>Team work packages</h2></div><p class="tagline">Points estimate relative effort. CET433 marks follow its rubric.</p><div class="week-owner-grid">${laneCards}</div>` +
+    <div class="section-head"><h2>Team work packages</h2></div><div class="week-owner-grid">${laneCards}</div>` +
     sprintTwoBacklogSummary() + sprintTwoCourseSummary() + `<div class="section-head"><h2>Meeting minutes</h2></div>
-    <p>NM-01 records Mahrous’s D12 package grouping work. NM-02 records Omar’s A19 extraction comparison as a follow-up after MVP. NM-03 records Shams’s C24 automated runtime.</p>
+    <p>NM-01 records Mahrous’s D12 package grouping work. NM-02 records Omar’s A19 extraction comparison as a follow-up after Working Prototype acceptance. NM-03 records Shams’s C24 automated runtime.</p>
     ${sprintTwoLinks(['D12', 'A19', 'C24'])}
     <div class="section-head"><h2>Checkpoints</h2><a href="sprint-template.md">ERA sprint template</a></div>${checkpoints}
     <article class="card"><h2>Sprint acceptance</h2>${list(sprintTwoAcceptance)}</article>`;
 }
 
 function sprintTwoProductDemo() {
-  return `<article class="card"><h2>Saturday deliverable · Runnable Jammy triage</h2>
-    <p>Run the API and analyst UI from one pinned build on one workstation. Use the approved Jammy VM as the evidence source. An operator starts from the run notes and follows one manifest through collection, findings, ranking and evidence review.</p>
+  return `<article class="card"><h2>Saturday browser walkthrough</h2>
+    <p>Start the actual ERA web app and API on one workstation. Share its tested browser URL, startup steps and one approved Jammy input with the team.</p>
     ${table(['Operator action', 'Observable result', 'Delivery'], [
-      ['Load an approved Jammy inventory', 'A real inventory import or authorized run with its timestamp, digest and revision', 'C24 · Shams, P10 · Omar'],
-      ['Open the top priorities and review the source', 'One Affected finding, one Unknown, and a release-specific package action with linked evidence. Baseline and evaluated model are identified when both are available.', 'D12 · Mahrous, D14 · Amr, P10 · Omar'],
-      ['Replay the saved advisory change', 'The saved rsync example shows a before/after result, the evidence revision and one unrelated finding that stays stable', 'D13 and C16 · Mahrous'],
-      ['Open a finding and ask the chatbot a question', 'The finding shows classifier category and impact tags. The chatbot cites a retrieved source or reports which evidence is missing.', 'A04, A09 and A11 · Hams; A10 · Omar']
+      ['Import inventory', 'ERA shows a real assessment run, timestamp and findings. Invalid input shows a failure and the last completed run stays available.', 'C24 / Shams, D03 / Amr, P10 / Omar'],
+      ['Open a finding and its ranked action', 'View verdict, reason for priority, grouped eligible fix and the exact vendor source. An Unknown shows the missing evidence.', 'D12 and D15 / Mahrous, D14 / Amr, P10 / Omar'],
+      ['Open the saved rsync advisory replay', 'ERA shows the earlier and updated result, the evidence revision and an unrelated finding that stays stable.', 'D13 / Mahrous, P10 / Omar'],
+      ['Classify and ask a question on the same finding', 'ERA shows type and impact from inference. The local chatbot cites retrieved evidence and asks for a specific field when evidence is missing.', 'A04, A09 and A11 / Hams, A10 / Omar'],
+      ['Restart and repeat', 'A second teammate starts the pinned build and drives the same walkthrough. Findings and revision history still load.', 'C16 / Mahrous, P10 / Omar']
     ])}
-    <p>Use the deterministic D12 queue if evaluated A18 scores are unavailable and label the comparison as pending. Show a standalone AI feature as a progress checkpoint if needed and record its UI integration as pending. Keep a labelled evidence replay available if the VM is unavailable. Record any live check still pending.</p>
-    <p><b>Hand over a runnable build.</b> Save the revision, local start steps, sanitized input, replay trace and a short walkthrough. Mahrous records C16 acceptance, Omar owns the integrated screen and a second operator repeats the workflow. The operator verifies the classifier tags and chatbot on the same finding.</p>
-    ${sprintTwoLinks(['C16', 'P10', 'C24', 'D12', 'D13', 'D14', 'A04', 'A09', 'A11', 'A10'])}</article>`;
+    <p>Use the D12 queue while course model scores are pending. If the VM is unavailable, use the approved captured inventory and show its capture date. Label the saved advisory replay and stop at review of proposed actions.</p>
+    <p><b>Record what actually ran.</b> Each working step gets a result. Mark a disconnected or unavailable feature as pending. A standalone component can pass its own smoke check while its integration remains pending.</p>
+    ${sprintTwoLinks(['C16', 'P10', 'C24', 'D03', 'D12', 'D13', 'D14', 'D15', 'A04', 'A09', 'A11', 'A10'])}</article>`;
 }
 
 const sprintTwoAcceptance = [
-  'Show when the approved Jammy VM was collected. Replay the retained rsync case separately and identify the evidence revision, verdict change and unrelated finding.',
-  'Upload one unseen asset list in ERA and show CVSS-only, model and ERA policy views with source links. Demonstrate an Unknown, the model fallback and the grouped review output.',
-  'Open a finding in P10 and verify the live classifier and chatbot through A10. Show predicted category and impact tags, one cited answer and one missing-evidence response.',
-  'Save the pinned build, runtime evidence, source manifest and smoke-check result for the MVP handoff. Track CET433 results on the coursework path.',
-  'Use sanitized evidence and measured outputs. Document live failures and pending dependencies. Label any replay and end the demo at review of the proposed actions.'
+  'A second teammate starts the pinned build and opens the tested ERA browser URL. They import approved Jammy evidence and confirm its capture time, run ID and findings.',
+  'In the same app, show a ranked grouped fix with a vendor source, an Unknown with a specific evidence gap and the saved rsync before and after history.',
+  'Open a finding and verify live classification and chat. Show type and impact, one cited answer and one explicit request for missing evidence.',
+  'After restart, reopen the findings and history. Hand over the browser URL, startup steps, sanitized input and recorded pass or pending status for each step.'
 ];
 
 function sprintTwoLinks(ids) {
@@ -354,11 +354,12 @@ function sprintTwoLinks(ids) {
 
 function sprintTwoBacklogSummary() {
   const scope = [
-    ['Sprint 01 continuation', ['D03', 'D11', 'D12', 'D13', 'D14', 'D15', 'P10']],
+    ['Sprint 01 continuation', ['D03', 'D12', 'D13', 'D14', 'D15', 'P10']],
     ['Existing packages with Sprint 02 deliverables', ['C16', 'A04', 'A09', 'A10', 'A11']],
     ['New work in the existing categories', ['C24']],
     ['CET433 coursework in parallel', ['D19', 'D20', 'A18']],
-    ['After MVP acceptance', ['A05', 'A08', 'A13', 'A15', 'A19', 'D21']],
+    ['Data enrichment in parallel', ['D11']],
+    ['After Working Prototype acceptance', ['A05', 'A08', 'A13', 'A15', 'A19', 'D21']],
     ['Check at kickoff', ['D16', 'A17']]
   ];
   return `<div class="section-head"><h2>Project backlog and Sprint 02 scope</h2></div>
@@ -389,19 +390,20 @@ function sprintTwoResponsibility(owner) {
   return sprintOwnerGuide({
     sprint: sprintTwo,
     owner,
+    outcome: sprintTwo.lanes[owner].demoContribution,
     profile: sprintTwo.lanes[owner],
     start: sprintTwoOwnerTasks(owner).filter(task => !task.track).slice(0, 2).map(task => ({ id: task.id, title: task.title, href: href(task.id) })),
     questions,
     ownedHref: sprintWorkRoute(owner, 'owned', sprintTwo.id),
     supportHref: sprintWorkRoute(owner, 'support', sprintTwo.id),
     backlogHref: '#work/owned-' + owner
-  }) + `<aside class="note sprint-demo-contribution"><b>Your contribution to the Saturday demo</b><p>${esc(sprintTwo.lanes[owner].demoContribution)}</p></aside>`;
+  });
 }
 
 function sprintTwoTaskCard(task, open = false) {
   const guide = sprintTwoMvpAiGuides[task.id] || sprintTwoGuides[task.id];
   const original = originalExecutionTasks[task.id];
-  const scope = task.deferred ? 'After MVP acceptance' : original ? (sprintOneTaskIds.has(task.id) ? 'Sprint 01 continuation' : 'Existing backlog task') : 'New backlog task';
+  const scope = task.deferred ? 'After Working Prototype acceptance' : task.track === 'enrichment' ? 'Parallel data enrichment' : original ? (sprintOneTaskIds.has(task.id) ? 'Sprint 01 continuation' : 'Existing backlog task') : 'New backlog task';
   const ownerLink = `<a href="#sprint-02/${task.owner}">${task.owner}'s sprint plan</a>`;
   const projectLinks = sprintTwoCurrentAiIds.has(task.id)
     ? `<a href="handoffs/tasks/${task.id}.reference.json" download>Download the original project reference</a>`

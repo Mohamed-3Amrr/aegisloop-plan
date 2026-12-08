@@ -46,7 +46,7 @@ const sprintTwoMvpAiGuides = {
     enough: 'One runnable classifier, one stable JSON contract and a successful handoff to the finding UI.',
     start: 'Load the classifier artifact from the baseline work or use the available approved baseline. Run it on a reviewed description.',
     decision: 'Agree the tag fields and insufficient-text response with Omar before wiring the UI.',
-    improvement: ['After MVP acceptance, review failure cases before selecting any comparison to run.', 'A small error list can identify the most valuable change.', 'Use observed mismatches from the runnable version to decide whether a follow-up is worthwhile.'],
+    improvement: ['After Working Prototype acceptance, review failure cases before selecting any comparison to run.', 'A small error list can identify the most valuable change.', 'Use observed mismatches from the runnable version to decide whether a follow-up is worthwhile.'],
     artifacts: ['Classifier module', 'Predict request and response fixture', 'Passing inference smoke tests']
   },
   A09: {
@@ -55,7 +55,7 @@ const sprintTwoMvpAiGuides = {
     enough: 'One local model with working retrieval, one callable interface and a cited answer on data the demo already uses.',
     start: 'Load one available model and one verified evidence bundle. Send the first question from the command line.',
     decision: 'Agree the answer, citation and evidence revision fields with Omar.',
-    improvement: ['After MVP acceptance, revisit model choice only if a measured problem blocks the workflow.', 'Runtime errors and response latency identify a concrete capacity constraint.', 'Record the observed constraint before adding another model candidate.'],
+    improvement: ['After Working Prototype acceptance, revisit model choice only if a measured problem blocks the workflow.', 'Runtime errors and response latency identify a concrete capacity constraint.', 'Record the observed constraint before adding another model candidate.'],
     artifacts: ['Chat runtime entry point', 'Pinned model and evidence configuration', 'Real chat response fixture']
   },
   A10: {
@@ -64,7 +64,7 @@ const sprintTwoMvpAiGuides = {
     enough: 'Both features are callable through the demo application, reuse the same finding, and give a clear response when a dependency is unavailable.',
     start: 'Agree the response shapes with Hams and wire one screen to the two local interfaces.',
     decision: 'Keep predicted tags separate from authoritative matching and display source links beside the answer.',
-    improvement: ['After MVP acceptance, add a regression case for a stale evidence revision.', 'An explicit stale state makes revisions visible to the analyst.', 'Replay a revised source and check which version the UI displays.'],
+    improvement: ['After Working Prototype acceptance, add a regression case for a stale evidence revision.', 'An explicit stale state makes revisions visible to the analyst.', 'Replay a revised source and check which version the UI displays.'],
     artifacts: ['Finding and assistant UI integration', 'API integration tests', 'Demo smoke-test record']
   }
 };

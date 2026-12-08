@@ -2,67 +2,67 @@
 
 const sprintTwoGuides = {
   D12: {
-    problem: 'A high CVSS score, an observed KEV label and the operational value of a specific Jammy fix answer different questions. The course needs a fair comparison on the same CVEs. ERA also needs a queue that groups actions without losing the individual evidence.',
-    example: 'Use ten eligible CVEs with a published tie rule. If the first row has an observed KEV label, Precision@top 10% is 1/1. In a separate Jammy example, two findings with the same verified source-package fix can produce one action with two traceable finding IDs.',
-    enough: 'Shams can reproduce the ranking scores on the same cohort, Omar can consume the score contract, and the product team can inspect one safe grouping and one case that stays separate.',
-    start: 'Inspect the saved D12 Jammy output, then hand-check one ten-row baseline and one shared fix with Amr.',
-    decision: 'Freeze the eligible cohort, time horizon, top-k rounding and tie rule. Define grouping keys using release, source package and verified fix.',
+    problem: 'An analyst needs to know which fix to review first and why several findings can share it. The queue must preserve the source and verdict for each finding.',
+    example: 'Inspect an approved Jammy finding pair with a common fix. A candidate with missing version evidence should remain in review.',
+    enough: 'P10 loads and displays the deterministic queue and grouped actions. One real action opens all member findings and their sources.',
+    start: 'Run D12 on the saved Jammy assessment and inspect one grouped action with Amr.',
+    decision: 'Use release, source package and verified fix as the grouping keys. Use stable ties and keep the course comparison compatible with the baseline.',
     improvement: ['Compare frozen scores before and after asset-criticality weighting.', 'A business-critical device may need a different review order.', 'Show rank movement for the same rows, explain each change and check that applicability decisions still match the original findings.'],
-    artifacts: ['evaluation-protocol.md', 'cvss-baseline.csv', 'known-answer-case.json', 'grouped-actions.json']
+    artifacts: ['D12 response fixture', 'grouped-actions.json', 'ranking smoke-check results']
   },
   D13: {
-    problem: 'A changed advisory can leave a previously stored verdict, priority or explanation stale. Replay must update the affected records while preserving the history and leaving unrelated records untouched.',
-    example: 'Replay the saved Jammy rsync evidence change. Compare the old and new findings for rsync, then check the same IDs and revisions for one unrelated finding. Replay the identical event again and check for duplicate results.',
-    enough: 'A teammate can trace what changed, what stayed stable and how the duplicate was handled. The run record gives the actual database backend and migration status.',
-    start: 'Identify the D13 branch, commit and migration, then locate the saved D12 input and the previous SQLite observation.',
-    decision: 'Specify stable event identity and which finding revisions or explanations become stale when the advisory changes.',
+    problem: 'A revised advisory can make a current finding or explanation stale. The analyst needs to see what changed and which evidence caused it.',
+    example: 'Replay the saved rsync advisory update and compare the history with one unrelated finding.',
+    enough: 'The pinned ERA build displays the persisted before and after state. Replaying the same event keeps one event record and the history survives restart.',
+    start: 'Find the integration commit and migration, then run the saved Jammy replay through the app database.',
+    decision: 'Keep a stable event identity and expose evidence revisions and stale explanations to P10.',
     improvement: ['Add an ordered replay with two distinct revisions.', 'The analyst should be able to follow a second change after the first is accepted.', 'Check the version sequence and retention of the original evidence in each transition.'],
-    artifacts: ['reassessment-before-after.json', 'duplicate-event-check.txt', 'database-verification.md']
+    artifacts: ['D13 replay input', 'finding history response', 'demo database smoke-check results']
   },
   D15: {
-    problem: 'A matcher can look accurate on cases it already produced. Independent label evidence is needed to show where release, version and missing evidence can change an applicability decision.',
-    example: 'Review one Affected, one Not Affected and one Unknown case before opening the matcher output. Keep each authoritative excerpt and compare the resulting verdict and reason with the frozen label.',
-    enough: 'At least one reviewed case for each verdict has a source or a clear missing-evidence reason, a pinned matcher outcome and a documented disagreement if observed.',
-    start: 'Open the D15 evidence review, identify the benchmark revision and select the narrow Jammy subset used in C16.',
-    decision: 'Record label reviewer, accepted source and handling of vendor conflicts. Keep unresolved cases visible in the results.',
+    problem: 'An incorrect version or release verdict changes what enters the action queue. Check the exact matcher and cases used in the prototype.',
+    example: 'Use one reviewed case each for Affected, Not Affected and Unknown. Check the browser verdicts and their action eligibility.',
+    enough: 'A teammate can rerun the importable smoke cases and trace the result to a vendor source or a concrete evidence gap.',
+    start: 'Pick the narrow Jammy cases from the existing D15 materials and ask another teammate to review the expected labels.',
+    decision: 'Treat an unresolved evidence conflict as Unknown and verify what the application actually displays.',
     improvement: ['Tabulate errors by evidence condition.', 'Version and release ambiguity can hide in an aggregate score.', 'Report support counts and disagreements for each condition before extending the dataset.'],
-    artifacts: ['jammy-gold-subset.jsonl', 'verdict-comparison.csv', 'label-disagreements.md']
+    artifacts: ['reviewed smoke inputs', 'applicability-check results']
   },
   C16: {
-    problem: 'A VM recording, a saved advisory replay and a ranking UI can look connected while using different inputs. The demo needs to prove each transition and label the origin of every result.',
-    example: 'Use a fresh authorized Jammy inventory to show one Affected and one Unknown. In a separate replay, show the saved rsync change and point to the event or evidence revision behind it.',
-    enough: 'A teammate can run the recorded steps, tie the findings and grouped queue to the same input bundle, and identify which checks were live, replayed or pending.',
-    start: 'Agree the live/replay manifest with Shams and identify the D13, D14 and D15 versions for the demonstration.',
-    decision: 'Choose one main evidence-to-decision walkthrough and what evidence to show when an upstream dependency is pending.',
+    problem: 'A teammate needs a working app, compatible input and a repeatable way to inspect the same chain of evidence.',
+    example: 'Launch the app in a fresh browser session, import the approved Jammy evidence, open a ranked action, inspect the rsync replay and use both AI features.',
+    enough: 'A second teammate uses the provided URL and drives the walkthrough after restart. Record each step that works and any integration still pending.',
+    start: 'Pin the application build and test the URL with the demo host, database and local AI service.',
+    decision: 'Use approved captured inventory if a fresh VM run is unavailable and report the original capture date.',
     improvement: ['Run the walkthrough with a second teammate as operator.', 'A rehearsal tests whether the evidence and steps are understandable outside the owner’s setup.', 'Compare completion time and record the first step where a replay or evidence pointer was ambiguous.'],
-    artifacts: ['jammy-run-manifest.json', 'demo-replay-trace.json', 'demo-runbook.md']
+    artifacts: ['Pinned build revision', 'tested browser URL and startup command', 'Jammy input and pass or pending results']
   },
   D03: {
-    problem: 'Live sources change between downloads. Comparing different source revisions can change the course scores or make the demo impossible to reproduce.',
-    example: 'Import the same pinned NVD starter sample twice. Match the accepted CVE IDs, rejection reasons and source manifest, then trace one advisory link from the demo back to that revision.',
-    enough: 'Shams can retrieve or reproduce the frozen bundle, confirm its hashes and explain duplicates, join gaps and unavailable history.',
-    start: 'Inspect the existing collector output and freeze a small starter manifest before assembling the full window.',
-    decision: 'Choose the authoritative ID, stable source revision format and deduplication rule for later edits.',
+    problem: 'Inventory matching and the findings UI need actual normalized advisory records and stable evidence references they can join.',
+    example: 'Pick a finding from the approved Jammy inventory and follow its record ID to the imported advisory revision.',
+    enough: 'C24 and P10 consume the real starter records and a teammate can repeat the import with the same canonical identities.',
+    start: 'Take a small Jammy subset from the existing ingestion flow and check source revisions with Shams.',
+    decision: 'Preserve source references and timestamps. Keep uncertain or unavailable fields explicit.',
     improvement: ['Generate a manifest difference across snapshots.', 'Reviewers can see additions and changed records promptly.', 'Compare it with a manual review on a small batch including duplicates and revisions.'],
-    artifacts: ['source-manifest.json', 'starter-sample.jsonl', 'reimport-check.csv']
+    artifacts: ['Jammy advisory import bundle', 'import or replay command', 'source manifest']
   },
   D11: {
-    problem: 'KEV observation dates and EPSS probabilities represent different claims and dates. A current score cannot stand in for a missing historical observation.',
-    example: 'Take one CVE with a dated KEV entry and one with no usable EPSS snapshot at the requested cutoff. Preserve one traceable date and one explicit missing value.',
-    enough: 'Shams can reconstruct the observation window and compare scores on an EPSS-covered cohort with a recorded denominator.',
-    start: 'Check two archived source exports before designing the join.',
-    decision: 'Agree how to record missing score, snapshot date and source revision in the D03 bundle.',
+    problem: 'Dated threat signals provide context when present. Missing values should stay explicit and the app queue should keep running.',
+    example: 'Run one CVE with an available dated signal and one with missing coverage through the shared output shape.',
+    enough: 'The consumer can trace the available result and the D12 queue runs with incomplete enrichment.',
+    start: 'Use existing source adapters and the canonical IDs from D03.',
+    decision: 'Keep capture dates and source versions tied to each signal. Treat enrichment as parallel work.',
     improvement: ['Plot coverage by year before reporting benchmark comparisons.', 'Sparse historical coverage can distort a headline comparison.', 'Compare cohort size and observed positives for the full and covered subsets.'],
-    artifacts: ['kev-observations.csv', 'dated-epss.csv', 'coverage-by-year.csv']
+    artifacts: ['D11 signal export', 'source manifest revision']
   },
   D14: {
-    problem: 'A vendor fix can apply to one Ubuntu release and source package while another finding needs a different action. The queue must preserve that distinction.',
-    example: 'Show a pair with one verified Jammy package fix and another with unavailable or incompatible vendor evidence. Mark the second as withheld with the specific reason.',
-    enough: 'Mahrous can use the accepted fix in the graph, and Hams can quote the exact source excerpt for a safe answer.',
-    start: 'Read one release-specific advisory and record its ID, revision, source package and fixed version.',
-    decision: 'Agree the deduplication key and the condition requiring a withheld action.',
+    problem: 'A package action is credible when its eligible release and fixed version resolve to the exact source used in the assessment.',
+    example: 'Use one compatible Jammy fix and one candidate withheld due to an unresolved release or version.',
+    enough: 'D12 loads the fix records. A reviewer can open their exact vendor evidence from the P10 finding, and A09 uses the reviewed excerpt.',
+    start: 'Select a small reviewed subset from the same Jammy assessment as C24.',
+    decision: 'Include release, source package, fixed version and evidence revision. Preserve the reason when a fix is withheld.',
     improvement: ['Add a documented cross-release comparison.', 'It exposes false merges based on similar package names.', 'Compare the selected fixes for both releases and check the grouping key preserves both records.'],
-    artifacts: ['jammy-fix-evidence.jsonl', 'vendor-excerpts.md', 'fix-review.csv']
+    artifacts: ['Normalized Jammy fix records', 'vendor links and excerpts']
   },
   D19: {
     problem: 'Fields revised after publication or knowledge of eventual exploitation can leak the outcome. A high score under leakage is a poor estimate of deployment value.',
@@ -92,13 +92,13 @@ const sprintTwoGuides = {
     artifacts: ['budget-comparison.csv', 'budget-impact-chart.png']
   },
   C24: {
-    problem: 'A stale or interrupted inventory run can appear fresh when runtime state and evidence revision have no traceable relationship.',
-    example: 'Compare an authorized read-only run with a replay missing a required input. Preserve the completion time, digest, revision and reason for each result.',
-    enough: 'One reproducible entry point that records status and duration, demonstrates a scoped success and a failure, and handles replay without duplicate results.',
-    start: 'Run the existing C05 path on its approved replay and sketch a stage-by-stage manifest.',
-    decision: 'Agree which states are final, retryable, stale or incomplete and how they relate to P07.',
+    problem: 'The UI needs actual findings and run status on every assessment, including what happened when an input fails.',
+    example: 'Run the approved inventory and submit one invalid input. Observe both outcomes in P10.',
+    enough: 'The run command or job returns real findings, the input digest and run status. A failed job preserves access to the previous completed result.',
+    start: 'Start from the existing approved read-only inventory or captured Jammy export.',
+    decision: 'Distinguish capture time from assessment time and make the run and evidence revisions visible.',
     improvement: ['Measure duration by phase over repeated saved runs.', 'The team can identify the slowest step before changing architecture.', 'Record stage timings under the same input and environment across runs.'],
-    artifacts: ['runtime-manifest.json', 'failure-replay.json', 'runtime-runbook.md']
+    artifacts: ['Executable runtime entry point', 'Jammy run manifest', 'findings and failure responses']
   },
   A18: {
     problem: 'Three models are comparable only when they see the same eligible predictors, chronological folds and business threshold policy.',
@@ -119,22 +119,22 @@ const sprintTwoGuides = {
     artifacts: ['advisory-sample-manifest.json', 'field-comparison.csv', 'extractor-decision.md']
   },
   P10: {
-    problem: 'An analyst needs to distinguish forecast ranking from ERA policy and understand what to do with missing evidence, missing scores and unavailable models.',
-    example: 'Upload a sanitized asset list with one scored finding and one Unknown. Then remove a model score and confirm the UI shows the deterministic fallback and preserves the evidence link.',
-    enough: 'A working scoped upload screen, baseline/model/policy views and visible validation and fallback states, with a replay another teammate can open.',
-    start: 'Mock the scored, Unknown and unavailable responses using the shared schema before wiring the real outputs.',
-    decision: 'Agree labels for queue type, missing values, rank changes and vendor evidence links.',
+    problem: 'The operator needs one app screen that connects inventory, findings, priorities and evidence.',
+    example: 'Import the approved Jammy bundle, open one real finding, follow the vendor source and inspect the saved reassessment history.',
+    enough: 'ERA calls the application APIs and renders real outcomes. A teammate can start it from the pinned revision and test the URL. The D12 queue remains usable while course scores are pending.',
+    start: 'Get the current API and UI running, then put one real imported finding on screen.',
+    decision: 'Make Unknown, invalid input and unavailable services explicit in the UI. Integrate AI through A10.',
     improvement: ['Add a same-cohort rank-change view.', 'Analysts can see material movement without comparing unrelated lists.', 'Ask a teammate to identify a changed item and explain it with and without the view.'],
-    artifacts: ['sanitized-asset-upload.csv', 'triage-state-cases.json', 'upload-demo.md']
+    artifacts: ['Pinned API and frontend build', 'tested browser URL', 'approved upload and UI smoke checks']
   },
   A11: {
-    problem: 'A fluent recommendation can cite the wrong release or a passage that never supports the claim. The assistant needs to abstain and ask for a specific missing field when appropriate.',
-    example: 'Use one vendor excerpt that supports a Jammy fix and a second question whose evidence lacks a confirmed Ubuntu release. Show the exact citation for the first and a targeted request for the second.',
-    enough: 'Three local demo responses with validated references, one useful evidence request, one withheld fix and a stable P11 response contract.',
-    start: 'Pin the A07/A09 artifacts and assemble one reviewed D14 excerpt with its evidence revision.',
-    decision: 'Define what counts as citation support and what to return when a cited fact is stale or ambiguous.',
+    problem: 'A fluent answer can propose a fix when the evidence does not support it. The analyst needs a precise source or a specific request for evidence.',
+    example: 'Ask about a supported Jammy fix and then ask a question for which the finding has no confirmed release.',
+    enough: 'The app shows one supported answer resolving to an exact source and one missing-evidence response with the requested field.',
+    start: 'Run the A09 handler on one D14 excerpt and one deliberately incomplete case.',
+    decision: 'Return the finding ID, source revision or missing field through the same response shape used by A10.',
     improvement: ['Compare two sizes of citation spans.', 'A shorter passage can make evidence faster to verify.', 'Have reviewers score citation correctness and time to verify across the same questions.'],
-    artifacts: ['assistant-response-examples.jsonl', 'citation-validation.csv', 'p11-response-contract.json']
+    artifacts: ['Grounded response and validation check', 'missing-evidence response shown in ERA']
   },
   A13: {
     problem: 'A demo with only answerable questions can hide unsupported claims and poor abstention. Review needs mixed questions and an independent answer key.',
@@ -149,12 +149,12 @@ const sprintTwoGuides = {
 
 const sprintTwoResearch = {
   Mahrous: [
-    ['D12', 'Which queue should the analyst trust for which decision?', 'Compare CVSS order, observed exploitation and asset policy on the same reviewed cases.', 'Record when to use each queue and the rounding and tie rules. Share them with Shams and Omar.', 'Before freezing the scoring contract'],
-    ['D13', 'What evidence proves a reassessment is fresh?', 'Review the event and finding revision IDs with Omar and confirm the duplicate-event and database checks.', 'Write a short decision about evidence freshness and list the checks supported by each environment.', 'Before C16 rehearsal'],
+    ['D12', 'Which queue should the analyst trust for which decision?', 'Compare CVSS order, observed exploitation and asset policy on the same reviewed cases.', 'Record when to use each queue and the rounding and tie rules. Share them with Shams and Omar.', 'Before the first ranked finding in P10'],
+    ['D13', 'What evidence proves a reassessment is fresh?', 'Review the event and finding revision IDs with Omar and confirm the duplicate-event and database checks.', 'Run the duplicate event and inspect history after restart on the demo database.', 'Before C16 rehearsal'],
     ['D15', 'Which disagreements would change the triage decision?', 'Review the cases with Amr and Shams and trace disputes to vendor or inventory evidence.', 'Agree which cases qualify for the demo and which remain pending.', 'Before the demo evidence freeze']
   ],
   Shams: [
-    ['D19', 'Which features were available at the prediction cutoff?', 'Check a late-edited record and an immature label with Amr and Mahrous.', 'Publish a field-level decision and an explicit missingness rule.', 'Before release of the frozen splits'],
+    ['D19', 'Which features were available at the prediction cutoff?', 'Check a late-edited record and an immature label with Amr and Mahrous.', 'Apply the field-level rule in the dataset build and verify one missing value.', 'Before release of the frozen splits'],
     ['C24', 'When is a runtime result safe to call fresh?', 'Compare a completed read-only run, stale replay and interrupted run with Omar.', 'Agree the status vocabulary and which manifest records support each state.', 'Before runtime integration']
   ],
   Omar: [
@@ -162,7 +162,7 @@ const sprintTwoResearch = {
     ['P10', 'What can the analyst infer from each queue?', 'Review the upload states and an Unknown with Hams and Mahrous.', 'Agree copy and actions for baseline, model, policy and no-model states.', 'Before the walkthrough']
   ],
   Hams: [
-    ['A11', 'Which citation is enough to support a fix?', 'Review the release, evidence freshness and a withheld case with Amr.', 'Record the minimum citation and abstention rules for the response contract.', 'Before P11 handoff'],
+    ['A11', 'Which citation is enough to support a fix?', 'Review the release, evidence freshness and a withheld case with Amr.', 'Record the minimum citation and abstention rules for the response contract.', 'Before A10 integration'],
     ['A04', 'Can the classifier return the two fields Omar needs?', 'Call the existing model or baseline on a reviewed description and on sparse text.', 'Share the real response and expected fallback with Omar.', 'Before wiring the finding UI']
   ],
   Amr: [

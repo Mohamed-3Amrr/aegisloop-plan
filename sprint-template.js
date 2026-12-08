@@ -1,12 +1,13 @@
 'use strict';
 
-function sprintOwnerGuide({ sprint, owner, profile, start, questions, ownedHref, supportHref, backlogHref }) {
+function sprintOwnerGuide({ sprint, owner, profile, start, questions, outcome, ownedHref, supportHref, backlogHref }) {
   const taskLinks = start.map(({ id, title, href }) => `<a class="chip" href="${esc(href)}">${esc(id)} · ${esc(title)}</a>`).join('');
   return `<article class="card simple-objective" aria-label="${esc(owner)} ${esc(sprint.label)} assignment">
     <span class="label">${esc(sprint.label)} · ${esc(owner)}</span>
     <h2>${esc(profile.heading)}</h2><p>${esc(profile.role)}</p>
     <p><b>Work with the team.</b> ${esc(profile.team)}</p>
     <p><b>What you hand over.</b> ${esc(profile.handoff)}</p>
+    ${outcome ? `<p><b>In the Saturday walkthrough.</b> ${esc(outcome)}</p>` : ''}
     <p><b>Evidence of completion.</b> ${esc(profile.acceptance)}</p>
   </article>
   <aside class="note personal-start"><h3>Start here</h3><p>${esc(profile.waiting)}</p><div class="chips">${taskLinks}</div></aside>

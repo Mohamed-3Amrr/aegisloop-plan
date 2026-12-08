@@ -2,6 +2,10 @@
 
 Use `sprintOwnerGuide` and `sprintTaskGuide` from `sprint-template.js` when adding a sprint. Keep separate sprint data files for packages, per-task explanations and per-person research responsibilities. Sprint 02 shows the live layout.
 
+## Working prototype sprints
+
+Lead the sprint overview with one walkthrough of the actual application. Specify the tested URL or host, representative input, result on screen and the owner of each step. Each owned prototype package delivers executable code, data the application loads or an integrated feature. Short notes support startup and review. Plan coursework or exploratory work alongside or after the app deliverable. Record which steps another teammate repeated and which integrations are pending.
+
 ## Each person's sprint page
 
 1. Explain the assignment, expected outcome, team interfaces and proof of completion.
